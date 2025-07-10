@@ -1,66 +1,212 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import '../styles/Contact.css';
 
 const Contact = () => {
+  const location = useLocation();
+  const state = location.state || {};
+  const serviceFromState = state.service || '';
+
+  // Configuration de l'API
+  const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+
+  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    service: '',
-    message: ''
+    message: '',
+    services: serviceFromState
   });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState({ type: '', message: '' });
+  const [serverStatus, setServerStatus] = useState('unknown');
+
+  // Test de connexion au serveur au chargement
+  useEffect(() => {
+    const testConnection = async () => {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/test`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+        
+        if (response.ok) {
+          setServerStatus('connected');
+          console.log('✅ Connexion au serveur réussie');
+        } else {
+          setServerStatus('error');
+          console.log('❌ Serveur répond mais avec erreur');
+        }
+      } catch (error) {
+        setServerStatus('disconnected');
+        console.log('❌ Impossible de se connecter au serveur:', error);
+      }
+    };
+
+    testConnection();
+  }, [API_BASE_URL]);
+
+  useEffect(() => {
+    if (serviceFromState) {
+      setFormData((prev) => ({
+        ...prev,
+        services: serviceFromState
+      }));
+    }
+  }, [serviceFromState]);
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+    
+    if (submitStatus.message) {
+      setSubmitStatus({ type: '', message: '' });
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Ici vous pouvez ajouter la logique pour envoyer le formulaire
-    console.log('Formulaire soumis:', formData);
-    alert('Votre message a été envoyé! Nous vous contacterons bientôt.');
+  const resetForm = () => {
     setFormData({
       name: '',
       email: '',
       phone: '',
-      service: '',
-      message: ''
+      message: '',
+      services: ''
     });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus({ type: '', message: '' });
+
+    console.log('🚀 Tentative d\'envoi du formulaire');
+    console.log('Données à envoyer:', formData);
+    console.log('URL API:', `${API_BASE_URL}/api/contact`);
+
+    try {
+      // Validation côté client
+      const requiredFields = ['name', 'email', 'phone', 'message'];
+      const emptyFields = requiredFields.filter(field => !formData[field].trim());
+      
+      if (emptyFields.length > 0) {
+        setSubmitStatus({
+          type: 'error',
+          message: `Champs manquants: ${emptyFields.join(', ')}`
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Validation de l'email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        setSubmitStatus({
+          type: 'error',
+          message: 'Veuillez entrer une adresse email valide.'
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Tentative d'envoi
+      console.log('📤 Envoi de la requête...');
+      
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 secondes de timeout
+
+      const response = await fetch(`${API_BASE_URL}/api/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+        signal: controller.signal
+      });
+
+      clearTimeout(timeoutId);
+
+      console.log('📥 Réponse reçue:', response.status);
+
+      if (response.ok) {
+        const result = await response.json();
+        console.log('✅ Succès:', result);
+        
+        setSubmitStatus({
+          type: 'success',
+          message: 'Votre message a été enregistré avec succès. Nous vous contacterons bientôt!'
+        });
+        resetForm();
+      } else {
+        const errorData = await response.json().catch(() => ({}));
+        console.log('❌ Erreur serveur:', errorData);
+        
+        setSubmitStatus({
+          type: 'error',
+          message: errorData.error || `Erreur serveur (${response.status})`
+        });
+      }
+
+    } catch (error) {
+      console.error('❌ Erreur de connexion:', error);
+      
+      let errorMessage = 'Une erreur de connexion s\'est produite.';
+      
+      if (error.name === 'AbortError') {
+        errorMessage = 'Timeout: le serveur met trop de temps à répondre.';
+      } else if (error.message.includes('Failed to fetch')) {
+        errorMessage = 'Impossible de se connecter au serveur. Vérifiez que le serveur est démarré.';
+      } else if (error.message.includes('NetworkError')) {
+        errorMessage = 'Erreur réseau. Vérifiez votre connexion internet.';
+      }
+      
+      setSubmitStatus({
+        type: 'error',
+        message: errorMessage
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div className="contact-page">
-      <div className="container">
-        <div className="page-header">
-          <h1>Contactez-nous</h1>
-          <p>Prenez rendez-vous ou posez-nous vos questions</p>
+      <div className="contact-background">
+        <div className="contact-shape-golden"></div>
+        <div className="contact-shape-elegant"></div>
+      </div>
+
+      <div className="contact-container">
+        <div className="contact-page-header">
+          <h1 className="contact-page-title">Contactez-nous</h1>
+          <p className="contact-page-subtitle">
+            Prenez rendez-vous ou envoyez-nous un message. Notre équipe à Nador est à votre disposition pour vous offrir les meilleurs soins esthétiques.
+          </p>
         </div>
-        
-        <div className="contact-content">
-          <div className="contact-info">
-            <h2>Informations de contact</h2>
-            <div className="info-item">
-              <h3>📍 Adresse</h3>
-              <p>123 Rue de la Beauté<br />Taza, Fès-Meknès, Maroc</p>
-            </div>
-            <div className="info-item">
-              <h3>📞 Téléphone</h3>
-              <p>+212 6XX XXX XXX</p>
-            </div>
-            <div className="info-item">
-              <h3>📧 Email</h3>
-              <p>contact@3rcentre.ma</p>
-            </div>
-            <div className="info-item">
-              <h3>🕐 Horaires</h3>
-              <p>Lundi - Vendredi: 9h - 18h<br />Samedi: 9h - 16h<br />Dimanche: Fermé</p>
-            </div>
-          </div>
-          
+
+        <div className="contact-form-wrapper">
           <div className="contact-form">
-            <h2>Prendre un rendez-vous</h2>
+            <h2>Prendre rendez-vous ou envoyer un message</h2>
+            
+            {/* Indicateur de statut du serveur */}
+            {serverStatus === 'disconnected' && (
+              <div className="status-message error">
+                ⚠️ Impossible de se connecter au serveur. Vérifiez que le serveur est démarré sur le port 5000.
+              </div>
+            )}
+            
+            {/* Message de statut */}
+            {submitStatus.message && (
+              <div className={`status-message ${submitStatus.type}`}>
+                {submitStatus.message}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit}>
               <div className="form-group">
                 <input
@@ -70,8 +216,10 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
+                  disabled={isSubmitting}
                 />
               </div>
+
               <div className="form-group">
                 <input
                   type="email"
@@ -80,8 +228,10 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
+                  disabled={isSubmitting}
                 />
               </div>
+
               <div className="form-group">
                 <input
                   type="tel"
@@ -90,37 +240,61 @@ const Contact = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   required
+                  disabled={isSubmitting}
                 />
               </div>
-              <div className="form-group">
-                <select
-                  name="service"
-                  value={formData.service}
-                  onChange={handleChange}
-                  required
-                >
-                  <option value="">Choisir un service</option>
-                  <option value="facial">Soins du visage</option>
-                  <option value="amincissement">Amincissement</option>
-                  <option value="massage">Massage thérapeutique</option>
-                  <option value="epilation">Épilation</option>
-                  <option value="corporel">Soins corporels</option>
-                  <option value="autre">Autre</option>
-                </select>
-              </div>
+
               <div className="form-group">
                 <textarea
                   name="message"
-                  placeholder="Votre message ou besoins spécifiques"
+                  placeholder="Votre message, questions ou préférences pour le rendez-vous"
                   value={formData.message}
                   onChange={handleChange}
                   rows="5"
+                  required
+                  disabled={isSubmitting}
                 ></textarea>
               </div>
-              <button type="submit" className="submit-btn">
-                Envoyer le message
+
+              <div className="form-group">
+                <input
+                  type="text"
+                  name="services"
+                  placeholder="Service choisi (facultatif)"
+                  value={formData.services}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                />
+              </div>
+
+              <button 
+                type="submit" 
+                className="submit-btn"
+                disabled={isSubmitting || serverStatus === 'disconnected'}
+              >
+                {isSubmitting ? 'Envoi en cours...' : 'Envoyer'}
               </button>
             </form>
+
+            {/* Informations de debug (à supprimer en production) */}
+            <div style={{ marginTop: '20px', fontSize: '12px', color: '#666' }}>
+              <p>Debug: Serveur {serverStatus === 'connected' ? '✅' : '❌'} | API: {API_BASE_URL}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="contact-stats">
+          <div className="contact-stat-item">
+            <div className="contact-stat-number">500+</div>
+            <div className="contact-stat-label">Clients satisfaits</div>
+          </div>
+          <div className="contact-stat-item">
+            <div className="contact-stat-number">3</div>
+            <div className="contact-stat-label">Années d'expérience</div>
+          </div>
+          <div className="contact-stat-item">
+            <div className="contact-stat-number">24h</div>
+            <div className="contact-stat-label">Réponse rapide</div>
           </div>
         </div>
       </div>

@@ -1,342 +1,290 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import '../styles/Services.css';
+import '../styles/App.css';
+
 
 const Services = () => {
   const [modalContent, setModalContent] = useState(null);
+  const [activeCategory, setActiveCategory] = useState('soins-visage');
+  const navigate = useNavigate();
+ 
 
-  const servicesLeft = [
-    { title: "Soin Luxe hydracure", price: "700 DH" },
-    { title: "Soin anti-imperfection radiance", price: "700 DH" },
-    { title: "Soin booster de lumière vitamine C", price: "900 DH" },
-    { title: "Soin revitalisant oxygène", price: "700 DH" },
-    { title: "Soin élixir anti-âge et relâchement", price: "1000 DH" },
-    { title: "Soin lifting rajeunissant", price: "900 DH" },
-    { title: "Soin gold 18K anti-taches", price: "1000 DH" }
-  ];
 
-  const servicesRight = [
-    { title: "Massage relaxant (45 Minutes)", price: "250 DH" },
-    { title: "Massage relaxant (60 Minutes)", price: "300 DH" },
-    { title: "Massage tonique (45 Minutes)", price: "200 DH" },
-    { title: "Massage tonique (60 Minutes)", price: "300 DH" },
-    { title: "Réflexologie", price: "150 DH" },
-    { title: "Massage aux pochons", price: "400 DH" },
-    { title: "Massage aux pierres chaudes", price: "400 DH" }
-  ];
-
-  // Nouveaux services ajoutés
-  const servicesBodyCare = [
-    { title: "Gommage corps oriental au savon noir", price: "350 DH" },
-    { title: "Enveloppement corps detox argile verte", price: "450 DH" },
-    { title: "Soin corps hydratant à l'huile d'argan", price: "300 DH" },
-    { title: "Gommage corps exfoliant au sel de mer", price: "320 DH" },
-    { title: "Soin corps raffermissant anti-cellulite", price: "500 DH" }
-  ];
-
-  const servicesWellness = [
-    { title: "Séance de hammam traditionnel", price: "200 DH" },
-    { title: "Bain de vapeur aux huiles essentielles", price: "180 DH" },
-    { title: "Thérapie par les couleurs (chromothérapie)", price: "250 DH" },
-    { title: "Séance de relaxation guidée", price: "150 DH" },
-    { title: "Soin énergétique aux cristaux", price: "300 DH" }
-  ];
-
-  const getServiceDetails = (title) => {
-    const detailsMap = {
-      // Soins visage
-      "Soin Luxe hydracure": [
-        "Nettoyage en profondeur avec lotion micellaire",
-        "Peeling physique aux enzymes de fruits",
-        "Extraction des comédons et points noirs",
-        "Masque hydratant à l'acide hyaluronique",
-        "Massage facial relaxant et drainage lymphatique"
-      ],
-      "Soin anti-imperfection radiance": [
-        "Nettoyage purifiant aux actifs antibactériens",
-        "Peeling chimique doux à l'acide salicylique",
-        "Extraction des impuretés et désincrustation",
-        "Ampoule purifiante à la niacinamide",
-        "Masque LED bleu anti-imperfections"
-      ],
-      "Soin booster de lumière vitamine C": [
-        "Nettoyage doux préparatoire",
-        "Peeling enzymatique éclat",
-        "Sérum vitamine C concentré 20%",
-        "Massage anti-âge stimulant",
-        "Masque illuminateur et anti-oxydant"
-      ],
-      "Soin revitalisant oxygène": [
-        "Nettoyage oxygénant profond",
-        "Peeling à l'oxygène actif",
-        "Diffusion d'oxygène pur sous pression",
-        "Sérum revitalisant aux peptides",
-        "Masque hydrogel repulpant"
-      ],
-      "Soin élixir anti-âge et relâchement": [
-        "Nettoyage anti-âge aux actifs raffermissants",
-        "Peeling régénérant aux acides de fruits",
-        "Sérum lifting aux peptides biomimétiques",
-        "Massage tenseur et raffermissant",
-        "Masque collagène haute performance"
-      ],
-      "Soin lifting rajeunissant": [
-        "Nettoyage préparatoire énergisant",
-        "Peeling rajeunissant aux glycoliques",
-        "Sérum tenseur à effet lifting immédiat",
-        "Massage sculptant du visage et cou",
-        "Masque tissu raffermissant professionnel"
-      ],
-      "Soin gold 18K anti-taches": [
-        "Nettoyage dépigmentant spécialisé",
-        "Peeling dépigmentant aux acides kojique",
-        "Sérum or 18K et vitamine C",
-        "Massage illuminateur aux poudres dorées",
-        "Masque or anti-taches et éclaircissant"
-      ],
-
-      // Massages
-      "Massage relaxant (45 Minutes)": [
-        "Massage détente aux huiles essentielles",
-        "Techniques de relaxation profonde",
-        "Travail des tensions musculaires",
-        "Harmonisation des énergies",
-        "Moment de détente absolue"
-      ],
-      "Massage relaxant (60 Minutes)": [
-        "Massage complet corps et visage",
-        "Techniques de relaxation avancées",
-        "Drainage lymphatique léger",
-        "Étirements doux et mobilisations",
-        "Relaxation profonde et méditative"
-      ],
-      "Massage tonique (45 Minutes)": [
-        "Massage dynamisant et stimulant",
-        "Techniques de réveil musculaire",
-        "Amélioration de la circulation",
-        "Tonification des tissus",
-        "Boost d'énergie et vitalité"
-      ],
-      "Massage tonique (60 Minutes)": [
-        "Massage complet tonifiant",
-        "Techniques de massage sportif",
-        "Stimulation de la circulation sanguine",
-        "Raffermissement des muscles",
-        "Redynamisation complète du corps"
-      ],
-      "Réflexologie": [
-        "Massage des zones réflexes des pieds",
-        "Stimulation des organes par les points",
-        "Rééquilibrage énergétique global",
-        "Détente profonde et bien-être",
-        "Harmonisation du système nerveux"
-      ],
-      "Massage aux pochons": [
-        "Massage aux pochons d'herbes chaudes",
-        "Bienfaits des plantes aromatiques",
-        "Détente musculaire profonde",
-        "Amélioration de la circulation",
-        "Expérience sensorielle unique"
-      ],
-      "Massage aux pierres chaudes": [
-        "Massage aux pierres de basalte chaudes",
-        "Détente musculaire par la chaleur",
-        "Amélioration de la circulation",
-        "Élimination des tensions profondes",
-        "Relaxation profonde et thérapeutique"
-      ],
-
-      // Soins corps
-      "Gommage corps oriental au savon noir": [
-        "Préparation de la peau par vapeur",
-        "Application du savon noir traditionnel",
-        "Gommage au gant de crin (kessa)",
-        "Exfoliation complète du corps",
-        "Hydratation à l'huile d'argan"
-      ],
-      "Enveloppement corps detox argile verte": [
-        "Préparation et nettoyage de la peau",
-        "Application d'argile verte purifiante",
-        "Enveloppement chauffant détoxifiant",
-        "Élimination des toxines",
-        "Hydratation réparatrice finale"
-      ],
-      "Soin corps hydratant à l'huile d'argan": [
-        "Gommage doux préparatoire",
-        "Massage nourrissant à l'huile d'argan",
-        "Hydratation profonde des tissus",
-        "Amélioration de l'élasticité cutanée",
-        "Peau douce et satinée"
-      ],
-      "Gommage corps exfoliant au sel de mer": [
-        "Préparation de la peau sous douche",
-        "Application du gommage au sel marin",
-        "Exfoliation énergique et purifiante",
-        "Stimulation de la circulation",
-        "Hydratation apaisante finale"
-      ],
-      "Soin corps raffermissant anti-cellulite": [
-        "Analyse morphologique personnalisée",
-        "Massage palper-rouler ciblé",
-        "Application d'actifs raffermissants",
-        "Techniques de drainage lymphatique",
-        "Amélioration de la texture cutanée"
-      ],
-
-      // Bien-être
-      "Séance de hammam traditionnel": [
-        "Préparation dans l'espace vapeur",
-        "Montée en température progressive",
-        "Détoxification par la transpiration",
-        "Purification des voies respiratoires",
-        "Relaxation profonde et méditative"
-      ],
-      "Bain de vapeur aux huiles essentielles": [
-        "Sélection d'huiles essentielles personnalisée",
-        "Inhalation thérapeutique des vapeurs",
-        "Bienfaits aromathérapeutiques",
-        "Purification et décongestion",
-        "Détente mentale et physique"
-      ],
-      "Thérapie par les couleurs (chromothérapie)": [
-        "Analyse des besoins énergétiques",
-        "Exposition aux couleurs thérapeutiques",
-        "Rééquilibrage des chakras",
-        "Harmonisation des énergies",
-        "Amélioration du bien-être global"
-      ],
-      "Séance de relaxation guidée": [
-        "Techniques de respiration profonde",
-        "Relaxation musculaire progressive",
-        "Méditation guidée personnalisée",
-        "Libération du stress et tensions",
-        "Retour à l'équilibre intérieur"
-      ],
-      "Soin énergétique aux cristaux": [
-        "Sélection des cristaux selon vos besoins",
-        "Placement énergétique sur les chakras",
-        "Harmonisation des énergies subtiles",
-        "Purification de l'aura",
-        "Rééquilibrage vibratoire complet"
+  // Services réels du salon
+  const servicesData = {
+    'soins-visage': {
+      title: 'Soins Visage',
+      icon: '🌸',
+      services: [
+        { title: 'Soin basique Gold', price: '400 DH', description: 'Soin visage classique avec produits premium' },
+        { title: 'Soin Hydra vitalité', price: '400 DH', description: 'Hydratation profonde et revitalisation' },
+        { title: 'Modelage visage', price: '150 DH', description: 'Massage relaxant du visage' },
+        { title: 'Hydrafacial Signature', price: '650 DH', description: 'Traitement innovant 3 en 1' },
+        { title: 'Hydrafacial Préstigia', price: '800 DH', description: 'Version premium avec sérum exclusif' },
+        { title: 'Hydrafacial Diamond "Anti âge et collagène"', price: '1000 DH', description: 'Traitement anti-âge de luxe' }
       ]
-    };
-
-    return detailsMap[title] || [
-      "Soin personnalisé selon vos besoins",
-      "Techniques professionnelles adaptées",
-      "Produits de haute qualité",
-      "Moment de détente et bien-être",
-      "Résultats visibles et durables"
-    ];
+    },
+    'germaine-capuccini': {
+      title: 'Soins Germaine de Capuccini',
+      icon: '✨',
+      services: [
+        { title: 'Royal Jelly', price: 'Prix sur devis', description: 'Soin nourrissant et revitalisant profond' },
+        { title: 'Hyaluronique', price: 'Prix sur devis', description: 'Hydratation profonde avec acide hyaluronique' },
+        { title: 'Excel Therapy O2', price: 'Prix sur devis', description: 'Traitement oxygénant global anti-âge' },
+        { title: 'Purexpert', price: 'Prix sur devis', description: 'Traitement antibactérien pour peaux acnéiques' },
+        { title: 'Radiance C+ Vitamine C', price: 'Prix sur devis', description: 'Traitement anti-âge réparant l\'éclat' },
+        { title: 'Timexpert Lift In', price: '1000 DH', description: 'Concept lifting : Relever, Remplir et Tendre' },
+        { title: 'Timexpert Rides Neo Age', price: '1000 DH', description: 'Réduction des rides et amélioration de la densité' },
+        { title: 'Timexpert SNRS', price: 'Prix sur devis', description: 'Traitement anti-âge global innovant' }
+      ]
+    },
+    'soins-cheveux': {
+      title: 'Soins Cheveux Professionnels',
+      icon: '💇‍♀️',
+      services: [
+        { title: 'K18', price: '450 – 750 DH', description: 'Réparateur profond, soin premium très demandé' },
+        { title: 'Olaplex (3 étapes)', price: '400 – 650 DH', description: 'Réputé pour renforcer et protéger les cheveux' },
+        { title: 'Nashi Argan', price: '350 – 550 DH', description: 'Soin nourrissant et fortifiant' },
+        { title: 'Aminoplex', price: '300 – 600 DH', description: 'Soin à base d\'acides aminés pour cheveux fragiles' },
+        { title: 'Filler Therapy Nashi', price: '400 – 600 DH', description: 'Soin combleur pour cheveux secs et cassants' },
+        { title: 'Soin Wella Ultimate Repair', price: '650 – 800 DH', description: 'Soin réparateur intense' },
+        { title: 'Soin Cheveux à l\'Or 18K', price: '400 – 650 DH', description: 'Soin luxueux avec or 18 carats' }
+      ]
+    },
+    'head-spa': {
+      title: 'Head Spa Préstigia',
+      icon: '🧖‍♀️',
+      services: [
+        { title: 'Forfait Complet Head Spa', price: '1000 DH', description: 'Soin cheveux + Massage corporel + Brushing' },
+        { title: 'Head Spa 30 minutes', price: 'Sur devis', description: 'Version express (détente cuir chevelu + massage épaules/nuque)' },
+        { title: 'Head Spa 45 minutes', price: 'Sur devis', description: 'Version standard (nettoyage, gommage, massage profond, sérum)' },
+        { title: 'Head Spa 60 minutes', price: 'Sur devis', description: 'Version complète (longueurs, serviette chaude, aromathérapie)' }
+      ]
+    },
+    'massages': {
+      title: 'Massages Thérapeutiques',
+      icon: '💆‍♀️',
+      services: [
+        { title: 'Massage relaxant 45min', price: '300 DH', description: 'Détente profonde et décontraction musculaire' },
+        { title: 'Massage relaxant 60min', price: '350 DH', description: 'Relaxation complète corps et esprit' },
+        { title: 'Massage Medical therapy', price: '500 DH', description: 'Massage thérapeutique spécialisé' },
+        { title: 'Massage tonique 60min', price: '450 DH', description: 'Massage stimulant et revitalisant' },
+        { title: 'Massage Suédois', price: '450 DH', description: 'Technique traditionnelle nordique' },
+        { title: 'Massage Sportif', price: '500 DH', description: 'Récupération et préparation sportive' },
+        { title: 'Massage Thaïlandais', price: '500 DH', description: 'Massage traditionnel oriental' },
+        { title: 'Massage aux pierres chaudes', price: '600 DH', description: 'Détente profonde par la chaleur' },
+        { title: 'Massage aux pochons', price: '400 DH', description: 'Massage aux herbes aromatiques' }
+      ]
+    },
+    'minceur': {
+      title: 'Soins Minceur & Bien-être',
+      icon: '🌟',
+      services: [
+        { title: 'Lipocavitation', price: '300 – 400 DH', description: 'Ultrasons ciblés pour détruire les graisses' },
+        { title: 'Maderothérapie', price: '300 – 600 DH', description: 'Massage avec instruments en bois pour remodeler' },
+        { title: 'Pressothérapie', price: '300 – 400 DH', description: 'Drainage par bottes gonflables, anti-cellulite' },
+        { title: 'Pack Complet Minceur (1 séance)', price: '750 DH', description: 'Combinaison des 3 techniques' },
+        { title: 'Pack Complet Minceur (5 séances)', price: '900 DH', description: 'Cure complète minceur' },
+        { title: 'Forfait 5 séances (chaque technique)', price: '-10%', description: 'Réduction sur forfait' }
+      ]
+    },
+    'beaute-mains': {
+      title: 'Beauté des Mains',
+      icon: '💅',
+      services: [
+        { title: 'Manucure Spa Classique', price: '150 DH', description: 'Sans pose vernis, soin complet' },
+        { title: 'Manucure sèche', price: '60 DH', description: 'Soin rapide et efficace' },
+        { title: 'Manucure de niche', price: '250 DH', description: 'Soin premium personnalisé' },
+        { title: 'Manucure Préstigia', price: '350 DH', description: 'Soin luxueux exclusif' },
+        { title: 'Pose vernis semi-permanent', price: '200 DH', description: 'Tenue longue durée' },
+        { title: 'Pose vernis semi-permanent french', price: '250 DH', description: 'French manucure semi-permanente' },
+        { title: 'Gel', price: '450 DH', description: 'Renforcement en gel' },
+        { title: 'Gel semi-permanent', price: '500 DH', description: 'Gel avec couleur longue durée' },
+        { title: 'BIAB', price: '350 DH', description: 'Builder In A Bottle' },
+        { title: 'BIAB avec capsule', price: '400 DH', description: 'Extension avec BIAB' },
+        { title: 'BIAB french avec capsule', price: '550 DH', description: 'French avec extension BIAB' },
+        { title: 'Pose Vernis Halal Long Stay (Mains)', price: '100 DH', description: 'Vernis halal longue tenue' }
+      ]
+    },
+    'beaute-pieds': {
+      title: 'Beauté des Pieds',
+      icon: '🦶',
+      services: [
+        { title: 'Pédicure Spa Classique', price: '200 DH', description: 'Sans pose vernis, soin complet' },
+        { title: 'Pédicure de niche', price: '450 DH', description: 'Soin premium personnalisé' },
+        { title: 'Pédicure médicale', price: '500 DH', description: 'Soin thérapeutique spécialisé' },
+        { title: 'Pédicure Préstigia', price: '450 DH', description: 'Soin luxueux exclusif' },
+        { title: 'Pose vernis semi-permanent', price: '200 DH', description: 'Tenue longue durée pieds' },
+        { title: 'Pose vernis classique Pieds', price: '60 DH', description: 'Vernis traditionnel' },
+        { title: 'Gel pieds', price: '450 DH', description: 'Renforcement en gel pour pieds' },
+        { title: 'BIAB avec capsule pieds', price: '450 DH', description: 'Extension BIAB pour pieds' },
+        { title: 'BIAB french avec capsule pieds', price: '500 DH', description: 'French BIAB avec extension' },
+        { title: 'Pose Vernis Halal Long Stay (Pieds)', price: '150 DH', description: 'Vernis halal longue tenue' },
+        { title: 'Bain paraffine pieds', price: '50 DH', description: 'Soin hydratant intensif' }
+      ]
+    },
+    'maquillage': {
+      title: 'Maquillage & Beauty',
+      icon: '💄',
+      services: [
+        { title: 'Maquillage de jour', price: '400 DH', description: 'Maquillage naturel et élégant' },
+        { title: 'Maquillage soirée', price: '500 DH', description: 'Look glamour pour événements' },
+        { title: 'Rehaussement de cils avec coloration', price: '500 DH', description: 'Effet mascara permanent' },
+        { title: 'Browlift avec coloration', price: '500 DH', description: 'Restructuration des sourcils' },
+        { title: 'Coloration sourcils', price: '100 DH', description: 'Teinture professionnelle' }
+      ]
+    }
   };
 
-  const showDetails = (title) => {
-    setModalContent({
-      title,
-      details: getServiceDetails(title)
-    });
+   const categories = Object.keys(servicesData);
+
+  const showDetails = (service) => {
+    setModalContent(service);
   };
 
   const closeModal = () => setModalContent(null);
+
+  const handleReserve = (serviceTitle) => {
+    navigate('/contact', {
+      state: {
+        service: serviceTitle
+      }
+    });
+  };
 
   return (
     <div className="services-page">
       <div className="container">
         <div className="page-header">
-          <h1>Services de beauté et de bien-être</h1>
-          <p>Découvrez notre gamme complète de soins pour le visage, le corps et les massages relaxants.</p>
+          <div className="decorative-left"></div>
+          <h1>Nos Services Premium</h1>
+          <p>Découvrez notre gamme complète de soins professionnels pour votre beauté et bien-être</p>
         </div>
 
-        <div className="service-tables">
-          {/* Soins Visage */}
-          <div className="service-column">
-            <h2 className="service-section-title">Soins visage spécifiques</h2>
-            <ul className="service-list">
-              {servicesLeft.map((service, index) => (
-                <li key={index} className="service-item">
-                  <span>{service.title}</span>
-                  <div>
-                    <span>{service.price}</span>
-                    <button className="detail-btn" onClick={() => showDetails(service.title)}>
-                      Voir détails
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Navigation par catégories */}
+        <div className="categories-nav">
+          {categories.map(category => (
+            <button
+              key={category}
+              className={`category-btn ${activeCategory === category ? 'active' : ''}`}
+              onClick={() => setActiveCategory(category)}
+            >
+              {servicesData[category].icon} {servicesData[category].title}
+            </button>
+          ))}
+        </div>
 
-          {/* Massages */}
+        {/* Services */}
+        <div className="services-section">
           <div className="service-column">
-            <h2 className="service-section-title">Rituel de massages</h2>
-            <ul className="service-list">
-              {servicesRight.map((service, index) => (
-                <li key={index} className="service-item">
-                  <span>{service.title}</span>
-                  <div>
-                    <span>{service.price}</span>
-                    <button className="detail-btn" onClick={() => showDetails(service.title)}>
+            <h2 className="service-section-title">
+              {servicesData[activeCategory].icon} {servicesData[activeCategory].title}
+            </h2>
+            <div className="services-grid">
+              {servicesData[activeCategory].services.map((service, index) => (
+                <div key={index} className="service-card">
+                  <div className="service-header">
+                    <h3 className="service-title">{service.title}</h3>
+                    <span className="service-price">{service.price}</span>
+                  </div>
+                  <p className="service-description">{service.description}</p>
+                  <div className="service-buttons">
+                    <button
+                      className="detail-btn"
+                      onClick={() => showDetails(service)}
+                    >
                       Voir détails
                     </button>
+                    
                   </div>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
+        </div>
 
-          {/* Nouveaux services - Soins Corps */}
-          <div className="service-column">
-            <h2 className="service-section-title">Soins corps & gommages</h2>
-            <ul className="service-list">
-              {servicesBodyCare.map((service, index) => (
-                <li key={index} className="service-item">
-                  <span>{service.title}</span>
-                  <div>
-                    <span>{service.price}</span>
-                    <button className="detail-btn" onClick={() => showDetails(service.title)}>
-                      Voir détails
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+        {/* Forfaits Spéciaux */}
+        <div className="special-offers">
+          <h2>🎁 Forfaits Spéciaux</h2>
+          <div className="offers-grid">
+            {[
+              { title: 'Forfait Minceur', desc: '5 séances au choix avec -10% de réduction', price: 'Économisez jusqu\'à 300 DH' },
+              { title: 'Head Spa Complet', desc: 'Soin cheveux + Massage + Brushing', price: '1000 DH' },
+              { title: 'Beauté Complète', desc: 'Manucure + Pédicure + Soin visage', price: 'Sur devis' }
+            ].map((offer, i) => (
+              <div className="offer-card" key={i}>
+                <h3>{offer.title}</h3>
+                <p>{offer.desc}</p>
+                <span className="offer-price">{offer.price}</span>
+                <br />
+                <button
+                  className="book-btn"
+                  onClick={() => handleReserve(offer.title)}
+                >
+                  Réserver maintenant
+                </button>
+              </div>
+            ))}
           </div>
+        </div>
 
-          {/* Nouveaux services - Bien-être */}
-          <div className="service-column">
-            <h2 className="service-section-title">Bien-être & relaxation</h2>
-            <ul className="service-list">
-              {servicesWellness.map((service, index) => (
-                <li key={index} className="service-item">
-                  <span>{service.title}</span>
-                  <div>
-                    <span>{service.price}</span>
-                    <button className="detail-btn" onClick={() => showDetails(service.title)}>
-                      Voir détails
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+        {/* Pourquoi nous choisir */}
+        <div className="why-choose-us-section">
+          <div className="why-choose-content">
+            <div className="why-choose-left">
+              <h2 className="section-title">Pourquoi Notre Salon ?</h2>
+              <div className="feature-item">
+                <h3>🏆 Expertise Reconnue</h3>
+                <p>Nos professionnels sont formés aux dernières techniques...</p>
+              </div>
+              <div className="feature-item">
+                <h3>✨ Produits Premium</h3>
+                <p>Nous travaillons exclusivement avec des marques haut de gamme...</p>
+              </div>
+              <div className="feature-item">
+                <h3>🌿 Soins Halal Disponibles</h3>
+                <p>Nous proposons des vernis halal longue tenue...</p>
+              </div>
+              <div className="feature-item">
+                <h3>💎 Équipements Modernes</h3>
+                <p>Hydrafacial, Head Spa, techniques de minceur avancées...</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Modal */}
+      {/* Modal détails */}
       {modalContent && (
         <div className="modal-overlay" onClick={closeModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
             <span className="close-btn" onClick={closeModal}>&times;</span>
             <h2>{modalContent.title}</h2>
-            <p className="subtitle">Détails du soin</p>
-            <ul className="modal-list">
-              {modalContent.details.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
-            </ul>
+            <div className="modal-price">{modalContent.price}</div>
+            <p className="modal-description">{modalContent.description}</p>
+            <div className="modal-info">
+              <h3>Informations complémentaires :</h3>
+              <ul>
+                <li>Produits professionnels haut de gamme</li>
+                <li>Personnalisation selon votre type de peau/cheveux</li>
+                <li>Conseils d'entretien inclus</li>
+                <li>Environnement relaxant et hygiénique</li>
+                <li>Équipe formée et expérimentée</li>
+              </ul>
+            </div>
+            <div className="modal-actions">
+              <button
+                className="book-btn"
+                onClick={() => handleReserve(modalContent.title)}
+              >
+                Réserver maintenant
+              </button>
+              
+            </div>
           </div>
         </div>
       )}
-
-     
     </div>
   );
 };

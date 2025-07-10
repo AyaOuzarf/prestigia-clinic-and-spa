@@ -1,10 +1,15 @@
 import React from 'react';
 import Hero from '../components/Hero';
+import About from '../pages/About'; // ← import de la page About
 
 const Home = () => {
   return (
     <div className="home">
       <Hero />
+
+      {/* Section À propos juste après le Hero */}
+      <About />
+
       {/* Ici vous pouvez ajouter d'autres sections comme :
           - Section services
           - Section témoignages

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Hero.css';
 
+import img17 from '../assets/images/17.jpeg';
 
 
 const Hero = () => {
@@ -25,37 +26,28 @@ const Hero = () => {
               et de détente incomparable.
             </p>
             <div className="cta-group">
-              <Link to="/contact" className="cta-button primary">
-                Prendre Rendez-Vous
-              </Link>
-              <Link to="/services" className="cta-button secondary">
+               
+               <Link to="/services" className="cta-button secondary">
                 Nos Services
               </Link>
             </div>
           </div>
-          <div className="hero-image">
-            <div className="image-container">
-              <div className="logo-showcase">
-                <img 
-                  src="'../assets/images/logo.png'" 
-                  alt="Prestigia Clinic & Spa Logo" 
-                  className="logo-image"
-                />
-                <div className="logo-glow"></div>
-              </div>
-              <div className="decorative-elements">
-                <div className="mandala-pattern"></div>
-                <div className="luxury-badges">
-                 
-                </div>
-                <div className="floating-leaves">
-                  <div className="leaf leaf-1">🌿</div>
-                  <div className="leaf leaf-2">🌿</div>
-                  <div className="leaf leaf-3">🌿</div>
-                </div>
-              </div>
-            </div>
+      <div className="hero-image">
+        
+      <div className="image-container">
+        
+        <div className="decorative-elements">
+          <div className="mandala-pattern"></div>
+          <div className="luxury-badges"></div>
+          <div className="floating-leaves">
+            <div className="leaf leaf-1">🌿</div>
+            <div className="leaf leaf-2">🌿</div>
+            <div className="leaf leaf-3">🌿</div>
           </div>
+        </div>
+      </div>
+    </div>
+
         </div>
        
       </div>
@@ -66,7 +58,9 @@ const Hero = () => {
           <div className="mandala-bg"></div>
         </div>
       </div>
+      
     </section>
+
   );
 };
 

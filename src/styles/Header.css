@@ -1,7 +1,11 @@
-/* Import Google Fonts */
+/* ============================= */
+/*        IMPORT & RESET        */
+/* ============================= */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
-/* Header Styles - Prestigia Theme */
+/* ============================= */
+/*         HEADER STYLES        */
+/* ============================= */
 .header {
   position: relative;
   background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
@@ -11,75 +15,51 @@
   overflow: hidden;
 }
 
-/* Background decorations */
-.header-bg {
+/* ============================= */
+/*     BACKGROUND DECORATION    */
+/* ============================= */
+.header-bg, .floating-leaves {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  overflow: hidden;
+  top: 0; left: 0; right: 0; bottom: 0;
   pointer-events: none;
+  overflow: hidden;
 }
 
-.background-shapes {
+.background-shapes, .leaf {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
+}
+
+.shape-circle.golden, .shape-blob.elegant {
+  position: absolute;
+  border-radius: 50%;
+  animation: float ease-in-out infinite;
 }
 
 .shape-circle.golden {
-  position: absolute;
-  top: -20%;
-  right: -10%;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 50%, transparent 100%);
-  border-radius: 50%;
-  animation: float 8s ease-in-out infinite;
+  top: -20%; right: -10%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, rgba(212,175,55,0.05) 50%, transparent 100%);
+  animation-duration: 8s;
 }
 
 .shape-blob.elegant {
-  position: absolute;
-  bottom: -20%;
-  left: -5%;
-  width: 120px;
-  height: 120px;
-  background: radial-gradient(ellipse, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
+  bottom: -20%; left: -5%;
+  width: 120px; height: 120px;
+  background: radial-gradient(ellipse, rgba(212,175,55,0.08) 0%, transparent 70%);
   border-radius: 50% 40% 60% 30%;
-  animation: float 10s ease-in-out infinite reverse;
+  animation-duration: 10s;
+  animation-direction: reverse;
 }
 
 .mandala-bg {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  width: 400px;
-  height: 400px;
+  width: 400px; height: 400px;
   background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><radialGradient id="mandalaGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%23d4af37;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%23d4af37;stop-opacity:0"/></radialGradient></defs><circle cx="400" cy="400" r="300" fill="url(%23mandalaGrad)"/></svg>') no-repeat center;
   background-size: contain;
   animation: rotate 30s linear infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-15px) rotate(5deg); }
-  66% { transform: translateY(10px) rotate(-5deg); }
-}
-
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.floating-leaves {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
 }
 
 .leaf {
@@ -88,20 +68,29 @@
   opacity: 0.4;
   animation: float 6s ease-in-out infinite;
 }
+.leaf-1 { top: 20%; left: 10%; animation-delay: 0s; }
+.leaf-2 { top: 60%; right: 20%; animation-delay: 2s; }
 
-.leaf-1 {
-  top: 20%;
-  left: 10%;
-  animation-delay: 0s;
+/* ============================= */
+/*           ANIMATIONS         */
+/* ============================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-15px) rotate(5deg); }
+  66% { transform: translateY(10px) rotate(-5deg); }
+}
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
 }
 
-.leaf-2 {
-  top: 60%;
-  right: 20%;
-  animation-delay: 2s;
-}
-
-/* Container */
+/* ============================= */
+/*         CONTAINER            */
+/* ============================= */
 .container {
   position: relative;
   z-index: 10;
@@ -110,7 +99,9 @@
   padding: 0 40px;
 }
 
-/* Header content */
+/* ============================= */
+/*        HEADER CONTENT        */
+/* ============================= */
 .header-content {
   display: flex;
   align-items: center;
@@ -119,11 +110,9 @@
   padding: 20px 0;
 }
 
-/* Logo styles */
-.logo {
-  flex-shrink: 0;
-}
-
+/* ============================= */
+/*            LOGO              */
+/* ============================= */
 .logo a {
   text-decoration: none;
   color: inherit;
@@ -140,143 +129,134 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 15px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 70%, transparent 100%);
+  width: 60px;       /* taille fixe cadre */
+  height: 60px;
+  padding: 0;
   border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1), rgba(212, 175, 55, 0.05), transparent);
   border: 1px solid rgba(212, 175, 55, 0.2);
   transition: all 0.3s ease;
+  overflow: hidden;
 }
-
-.logo-showcase:hover {
-  transform: scale(1.05);
-  border-color: rgba(212, 175, 55, 0.4);
-}
-
 .logo-image {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.3));
-  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
   z-index: 2;
+  transform: scale(1.7); /* zoom 130% */
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+  pointer-events: none; /* évite interactions indésirables */
 }
+
 
 .logo-glow {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 80px;
-  height: 80px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+  top: 0;       /* commence en haut à gauche du cadre */
+  left: 0;
+  width: 60px;  /* même largeur que le cadre */
+  height: 60px; /* même hauteur que le cadre */
   border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent);
   animation: pulse 3s ease-in-out infinite;
+  z-index: 1;
 }
 
-@keyframes pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
-  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
-}
+
+
 
 .logo-info {
   display: flex;
   flex-direction: column;
 }
-
 .logo-title {
   font-family: 'Playfair Display', serif;
   font-size: 28px;
   font-weight: 700;
-  margin: 0;
   color: #d4af37;
-  line-height: 1;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
-
 .logo-subtitle {
   font-family: 'Inter', sans-serif;
   font-size: 14px;
   color: #b0b0b0;
-  margin: 0;
-  line-height: 1;
   font-weight: 300;
   font-style: italic;
 }
 
-/* Desktop Navigation */
+/* ============================= */
+/*       NAVIGATION STYLES      */
+/* ============================= */
 .desktop-nav {
   display: none;
 }
-
 .nav-list {
   display: flex;
+  gap: 2.5rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 2.5rem;
 }
-
 .nav-link {
   color: #e0e0e0;
-  text-decoration: none;
   font-family: 'Inter', sans-serif;
   font-weight: 500;
   font-size: 16px;
+  text-decoration: none;
   transition: all 0.3s ease;
   position: relative;
   padding: 8px 0;
 }
-
 .nav-link:hover {
   color: #d4af37;
   text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
 }
-
 .nav-link::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 0;
   height: 2px;
-  background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+  width: 0;
+  background: linear-gradient(135deg, #d4af37, #f4d03f);
   transition: width 0.3s ease;
 }
-
 .nav-link:hover::after {
   width: 100%;
 }
 
-/* CTA Button */
+/* ============================= */
+/*         CTA BUTTON           */
+/* ============================= */
 .cta-container {
   display: none;
 }
-
 .cta-button {
   display: inline-block;
-  text-decoration: none;
   padding: 16px 30px;
   border-radius: 50px;
   font-family: 'Inter', sans-serif;
   font-weight: 600;
   font-size: 14px;
-  transition: all 0.4s ease;
-  border: 2px solid transparent;
   text-transform: uppercase;
   letter-spacing: 1px;
-  background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
-  color: #000000;
-  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, #d4af37, #f4d03f);
+  color: #000;
   cursor: pointer;
+  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+  transition: all 0.4s ease;
 }
-
 .cta-button:hover {
   transform: translateY(-4px);
   box-shadow: 0 20px 45px rgba(212, 175, 55, 0.4);
-  background: linear-gradient(135deg, #f4d03f 0%, #d4af37 100%);
+  background: linear-gradient(135deg, #f4d03f, #d4af37);
 }
 
-/* Mobile menu toggle */
+/* ============================= */
+/*         MOBILE MENU          */
+/* ============================= */
 .menu-toggle {
   display: flex;
   flex-direction: column;
@@ -290,193 +270,105 @@
   gap: 4px;
   z-index: 1001;
 }
-
 .menu-toggle span {
   width: 24px;
   height: 2px;
   background: #e0e0e0;
-  transition: all 0.3s ease;
   border-radius: 1px;
+  transition: all 0.3s ease;
 }
-
 .menu-toggle:hover span {
   background: #d4af37;
 }
-
 .menu-toggle.open span:nth-child(1) {
   transform: rotate(45deg) translate(6px, 6px);
   background: #d4af37;
 }
-
 .menu-toggle.open span:nth-child(2) {
   opacity: 0;
 }
-
 .menu-toggle.open span:nth-child(3) {
   transform: rotate(-45deg) translate(6px, -6px);
   background: #d4af37;
 }
 
-/* Mobile Navigation */
+/* ============================= */
+/*         MOBILE NAV           */
+/* ============================= */
 .mobile-nav {
   display: block;
   max-height: 0;
+  opacity: 0;
   overflow: hidden;
   transition: all 0.4s ease;
-  opacity: 0;
 }
-
 .mobile-nav.nav-open {
   max-height: 500px;
   opacity: 1;
   padding: 2rem 0;
 }
-
 .mobile-nav-content {
-  background: linear-gradient(135deg, rgba(10, 10, 10, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(26,26,26,0.95));
   backdrop-filter: blur(20px);
   border-radius: 20px;
   padding: 2rem;
   margin-top: 1rem;
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212,175,55,0.2);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
 }
-
 .mobile-nav .nav-list {
   flex-direction: column;
   gap: 0;
 }
-
 .mobile-nav .nav-link {
-  font-family: 'Inter', sans-serif;
-  display: block;
   padding: 16px 0;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
-  font-size: 16px;
-  font-weight: 400;
+  border-bottom: 1px solid rgba(212,175,55,0.1);
   color: #e0e0e0;
   transition: all 0.3s ease;
 }
-
 .mobile-nav .nav-link:hover {
   color: #d4af37;
   padding-left: 10px;
 }
-
 .mobile-nav .nav-link:last-child {
   border-bottom: none;
 }
-
 .mobile-cta {
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  border-top: 1px solid rgba(212,175,55,0.2);
 }
-
 .mobile-cta .cta-button {
   width: 100%;
   padding: 18px;
   text-align: center;
 }
 
-/* Desktop styles */
+/* ============================= */
+/*     RESPONSIVE BREAKPOINTS   */
+/* ============================= */
 @media (min-width: 768px) {
-  .desktop-nav {
-    display: block;
-  }
-
-  .cta-container {
-    display: block;
-  }
-
-  .menu-toggle {
-    display: none;
-  }
-
-  .mobile-nav {
-    display: none;
-  }
+  .desktop-nav, .cta-container { display: block; }
+  .menu-toggle, .mobile-nav { display: none; }
 }
-
-/* Responsive adjustments */
 @media (max-width: 768px) {
-  .container {
-    padding: 0 20px;
-  }
-
-  .header-content {
-    height: 80px;
-    padding: 15px 0;
-  }
-
-  .logo-container {
-    gap: 15px;
-  }
-
-  .logo-showcase {
-    padding: 10px;
-  }
-
-  .logo-image {
-    width: 50px;
-    height: 50px;
-  }
-
-  .logo-glow {
-    width: 70px;
-    height: 70px;
-  }
-
-  .logo-title {
-    font-size: 24px;
-  }
-
-  .logo-subtitle {
-    font-size: 12px;
-  }
+  .container { padding: 0 20px; }
+  .header-content { height: 80px; padding: 15px 0; }
+  .logo-container { gap: 15px; }
+  .logo-showcase { padding: 10px; }
+  .logo-image { width: 50px; height: 50px; }
+  .logo-glow { width: 70px; height: 70px; }
+  .logo-title { font-size: 24px; }
+  .logo-subtitle { font-size: 12px; }
 }
-
 @media (max-width: 480px) {
-  .header-content {
-    height: 70px;
-    padding: 10px 0;
-  }
-
-  .logo-container {
-    gap: 10px;
-  }
-
-  .logo-showcase {
-    padding: 8px;
-  }
-
-  .logo-image {
-    width: 40px;
-    height: 40px;
-  }
-
-  .logo-glow {
-    width: 60px;
-    height: 60px;
-  }
-
-  .logo-title {
-    font-size: 20px;
-  }
-
-  .logo-subtitle {
-    font-size: 10px;
-  }
-
-  .container {
-    padding: 0 15px;
-  }
-
-  .mobile-nav-content {
-    padding: 1.5rem;
-  }
-
-  .mobile-nav .nav-link {
-    padding: 14px 0;
-  }
+  .header-content { height: 70px; padding: 10px 0; }
+  .logo-container { gap: 10px; }
+  .logo-showcase { padding: 8px; }
+  .logo-glow { width: 60px; height: 60px; }
+  .logo-title { font-size: 20px; }
+  .logo-subtitle { font-size: 10px; }
+  .container { padding: 0 15px; }
+  .mobile-nav-content { padding: 1.5rem; }
+  .mobile-nav .nav-link { padding: 14px 0; }
 }

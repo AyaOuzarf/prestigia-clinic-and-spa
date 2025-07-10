@@ -113,12 +113,15 @@
   transform: translateY(-2px);
 }
 
-.hero-image {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+  object-fit: cover;
+  display: block;
 }
+
 
 .image-container {
   position: relative;
