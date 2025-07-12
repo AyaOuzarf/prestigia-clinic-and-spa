@@ -15,7 +15,7 @@ const Services = () => {
   const servicesData = {
     'soins-visage': {
       title: 'Soins Visage',
-      icon: '🌸',
+      
       services: [
         { title: 'Soin basique Gold', price: '400 DH', description: 'Soin visage classique avec produits premium' },
         { title: 'Soin Hydra vitalité', price: '400 DH', description: 'Hydratation profonde et revitalisation' },
@@ -27,7 +27,7 @@ const Services = () => {
     },
     'germaine-capuccini': {
       title: 'Soins Germaine de Capuccini',
-      icon: '✨',
+      
       services: [
         { title: 'Royal Jelly', price: 'Prix sur devis', description: 'Soin nourrissant et revitalisant profond' },
         { title: 'Hyaluronique', price: 'Prix sur devis', description: 'Hydratation profonde avec acide hyaluronique' },
@@ -41,7 +41,7 @@ const Services = () => {
     },
     'soins-cheveux': {
       title: 'Soins Cheveux Professionnels',
-      icon: '💇‍♀️',
+      
       services: [
         { title: 'K18', price: '450 – 750 DH', description: 'Réparateur profond, soin premium très demandé' },
         { title: 'Olaplex (3 étapes)', price: '400 – 650 DH', description: 'Réputé pour renforcer et protéger les cheveux' },
@@ -54,7 +54,7 @@ const Services = () => {
     },
     'head-spa': {
       title: 'Head Spa Préstigia',
-      icon: '🧖‍♀️',
+      
       services: [
         { title: 'Forfait Complet Head Spa', price: '1000 DH', description: 'Soin cheveux + Massage corporel + Brushing' },
         { title: 'Head Spa 30 minutes', price: 'Sur devis', description: 'Version express (détente cuir chevelu + massage épaules/nuque)' },
@@ -64,7 +64,7 @@ const Services = () => {
     },
     'massages': {
       title: 'Massages Thérapeutiques',
-      icon: '💆‍♀️',
+      
       services: [
         { title: 'Massage relaxant 45min', price: '300 DH', description: 'Détente profonde et décontraction musculaire' },
         { title: 'Massage relaxant 60min', price: '350 DH', description: 'Relaxation complète corps et esprit' },
@@ -79,7 +79,7 @@ const Services = () => {
     },
     'minceur': {
       title: 'Soins Minceur & Bien-être',
-      icon: '🌟',
+      
       services: [
         { title: 'Lipocavitation', price: '300 – 400 DH', description: 'Ultrasons ciblés pour détruire les graisses' },
         { title: 'Maderothérapie', price: '300 – 600 DH', description: 'Massage avec instruments en bois pour remodeler' },
@@ -91,7 +91,7 @@ const Services = () => {
     },
     'beaute-mains': {
       title: 'Beauté des Mains',
-      icon: '💅',
+      
       services: [
         { title: 'Manucure Spa Classique', price: '150 DH', description: 'Sans pose vernis, soin complet' },
         { title: 'Manucure sèche', price: '60 DH', description: 'Soin rapide et efficace' },
@@ -109,7 +109,7 @@ const Services = () => {
     },
     'beaute-pieds': {
       title: 'Beauté des Pieds',
-      icon: '🦶',
+      
       services: [
         { title: 'Pédicure Spa Classique', price: '200 DH', description: 'Sans pose vernis, soin complet' },
         { title: 'Pédicure de niche', price: '450 DH', description: 'Soin premium personnalisé' },
@@ -126,7 +126,7 @@ const Services = () => {
     },
     'maquillage': {
       title: 'Maquillage & Beauty',
-      icon: '💄',
+      
       services: [
         { title: 'Maquillage de jour', price: '400 DH', description: 'Maquillage naturel et élégant' },
         { title: 'Maquillage soirée', price: '500 DH', description: 'Look glamour pour événements' },
