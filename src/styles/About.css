@@ -1,14 +1,11 @@
 /* ============================= */
-/*           ABOUT PAGE         */
+/*           ABOUT PAGE          */
 /* ============================= */
 
-@import url('App.css');
-
-/* Animations et keyframes globaux */
+/* Animations spécifiques à About */
 @keyframes float {
   0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
+  10%, 90% { opacity: 1; }
   100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
 }
 
@@ -18,8 +15,8 @@
 }
 
 @keyframes titleGlow {
-  0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(212, 175, 55, 0.3); }
-  100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 30px rgba(212, 175, 55, 0.6); }
+  0% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(212, 196, 168, 0.3); }
+  100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 30px rgba(212, 196, 168, 0.6); }
 }
 
 @keyframes fadeInUp {
@@ -70,7 +67,7 @@
   100% { transform: translateX(100%); }
 }
 
-/* Particules flottantes */
+/* Particules flottantes spécifiques à About */
 .floating-particles {
   position: fixed;
   top: 0;
@@ -86,7 +83,7 @@
   position: absolute;
   width: 4px;
   height: 4px;
-  background: rgba(212, 175, 55, 0.6);
+  background: rgba(212, 196, 168, 0.6);
   border-radius: 50%;
   animation: float 8s infinite ease-in-out;
 }
@@ -101,30 +98,32 @@
 .particle:nth-child(8) { left: 80%; animation-delay: 7s; }
 .particle:nth-child(9) { left: 90%; animation-delay: 8s; }
 
-/* Page principale */
+/* Page principale About */
 .about-page {
   background: linear-gradient(135deg, #f8f6f3 0%, #fff 50%, #f5f2ed 100%);
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
   padding: 60px 0;
+  /* Couleurs personnalisées pour cette page */
+  --primary-gold: #d4c4a8;
+  --secondary-gold: #c3b39c;
+  --primary-dark: #3a3a3a;
+  --text-muted: #888;
 }
 
 .about-page::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0; left: 0; right: 0; bottom: 0;
   background: 
-    radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 20% 30%, rgba(212, 196, 168, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 80% 70%, rgba(139, 69, 19, 0.05) 0%, transparent 50%);
   pointer-events: none;
   z-index: 1;
 }
 
-/* En-tête de page */
+/* En-tête de page About */
 .page-header {
   text-align: center;
   padding: 80px 0;
@@ -134,11 +133,11 @@
 }
 
 .page-header h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-heading);
   font-size: 3.5rem;
   color: var(--primary-gold);
   margin-bottom: 20px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
   animation: titleGlow 3s ease-in-out infinite alternate;
 }
@@ -153,7 +152,7 @@
   animation: fadeInUp 1s ease-out 0.3s both;
 }
 
-/* Section principale */
+/* Section principale About */
 .about-main-section {
   padding: 0;
   position: relative;
@@ -173,12 +172,12 @@
   padding: 0 20px;
 }
 
+/* Styles spécifiques About pour la partie gauche */
 .about-left {
   position: relative;
   padding: 40px 0;
 }
 
-/* Éléments décoratifs */
 .about-left .decorative-elements {
   position: absolute;
   top: -20px;
@@ -189,32 +188,19 @@
   z-index: 1;
 }
 
+/* Feuilles et formes décoratives */
 .leaf-decoration {
   width: 60px;
   height: 90px;
-  background: linear-gradient(45deg, rgba(212, 175, 55, 0.3), rgba(244, 208, 63, 0.2));
+  background: linear-gradient(45deg, rgba(212, 196, 168, 0.3), rgba(244, 208, 63, 0.2));
   border-radius: 50px 10px;
   position: absolute;
   animation: leafFloat 6s ease-in-out infinite;
 }
 
-.leaf-decoration:nth-child(1) {
-  top: 0;
-  left: 0;
-  animation-delay: 0s;
-}
-
-.leaf-decoration:nth-child(2) {
-  top: 60px;
-  left: 50px;
-  animation-delay: 2s;
-}
-
-.leaf-decoration:nth-child(3) {
-  top: 140px;
-  left: 20px;
-  animation-delay: 4s;
-}
+.leaf-decoration:nth-child(1) { top: 0; left: 0; animation-delay: 0s; }
+.leaf-decoration:nth-child(2) { top: 60px; left: 50px; animation-delay: 2s; }
+.leaf-decoration:nth-child(3) { top: 140px; left: 20px; animation-delay: 4s; }
 
 .abstract-shapes {
   position: absolute;
@@ -247,19 +233,19 @@
   animation: pulse 3s ease-in-out infinite 1s;
 }
 
-/* Contenu textuel */
+/* Contenu texte About */
 .about-left .content-text {
   position: relative;
   z-index: 3;
 }
 
 .about-left .section-title {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-heading);
   font-size: 2.5rem;
   color: var(--primary-dark);
   margin-bottom: 30px;
   margin-top: 50px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   line-height: 1.2;
   text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
   background: linear-gradient(45deg, var(--primary-dark), var(--primary-gold));
@@ -279,24 +265,12 @@
 .about-left .section-title:nth-child(3) { animation-delay: 0.2s; }
 .about-left .section-title:nth-child(5) { animation-delay: 0.4s; }
 
-.about-left .section-title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 80px;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary-gold), var(--primary-dark));
-  border-radius: 2px;
-  animation: shimmer 2s ease-in-out infinite;
-}
-
-/* Items de fonctionnalité */
+/* Items fonctionnalités About */
 .about-left .feature-item {
   margin-bottom: 35px;
   padding: 30px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
-  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+  border-radius: var(--border-radius-lg);
   border-left: 5px solid var(--primary-gold);
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
@@ -313,11 +287,9 @@
 .about-left .feature-item::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0.05) 0%, transparent 30%);
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, rgba(212, 196, 168, 0.05) 0%, transparent 30%);
   transform: translateX(-100%);
   transition: transform 0.5s ease;
 }
@@ -329,11 +301,9 @@
 .about-left .feature-item::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
   transition: left 0.6s ease;
 }
 
@@ -343,7 +313,7 @@
 
 .about-left .feature-item:hover {
   transform: translateY(-5px) translateX(10px);
-  box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 20px 50px rgba(212, 196, 168, 0.2);
   border-left-color: var(--secondary-gold);
 }
 
@@ -357,7 +327,7 @@
   z-index: 2;
 }
 
-/* Section image (si nécessaire) */
+/* Section image About */
 .about-right {
   position: relative;
   display: flex;
@@ -377,18 +347,17 @@
   width: 100%;
   height: 400px;
   object-fit: cover;
-  border-radius: 20px;
-  box-shadow: 0 15px 45px rgba(212, 175, 55, 0.2);
-  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 15px 45px rgba(212, 196, 168, 0.2);
+  border: 2px solid rgba(212, 196, 168, 0.3);
   transition: all 0.4s ease;
 }
 
 .about-image-container:hover img {
   transform: scale(1.02);
-  box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 20px 60px rgba(212, 196, 168, 0.3);
 }
 
-/* Éléments flottants pour l'image */
 .about-image-container .floating-elements {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
@@ -434,36 +403,29 @@
   animation: pulse 4s ease-in-out infinite;
 }
 
-/* Responsive Design */
+/* Responsive Design About */
 @media (max-width: 768px) {
   .page-header h1 {
     font-size: 2.5rem;
   }
-  
   .page-header p {
     font-size: 1rem;
   }
-  
   .about-left .section-title {
     font-size: 2rem;
   }
-  
   .about-left .feature-item {
     padding: 20px;
   }
-  
   .about-left .feature-item p {
     font-size: 1rem;
   }
-  
   .about-image-container {
     max-width: 300px;
   }
-  
   .about-image-container img {
     height: 300px;
   }
-  
   .about-left .decorative-elements {
     display: none;
   }
@@ -473,29 +435,24 @@
   .page-header {
     padding: 40px 0;
   }
-  
   .page-header h1 {
     font-size: 2rem;
   }
-  
   .about-main-section {
     padding: 20px 0;
   }
-  
   .about-left .section-title {
     font-size: 1.8rem;
   }
-  
   .about-left .feature-item {
     padding: 15px;
   }
-  
   .about-image-container img {
     height: 250px;
   }
 }
 
-/* Media queries pour les animations */
+/* Désactivation animations si "prefers-reduced-motion" */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;

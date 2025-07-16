@@ -146,20 +146,7 @@ const Contact = () => {
           </div>
         </div>
 
-        <div className="contact-stats">
-          <div className="contact-stat-item">
-            <div className="contact-stat-number">500+</div>
-            <div className="contact-stat-label">Clients satisfaits</div>
-          </div>
-          <div className="contact-stat-item">
-            <div className="contact-stat-number">3</div>
-            <div className="contact-stat-label">Années d'expérience</div>
-          </div>
-          <div className="contact-stat-item">
-            <div className="contact-stat-number">24h</div>
-            <div className="contact-stat-label">Réponse rapide</div>
-          </div>
-        </div>
+        
       </div>
     </div>
   );

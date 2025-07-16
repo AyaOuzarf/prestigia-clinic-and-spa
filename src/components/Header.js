@@ -53,7 +53,6 @@ const Header = () => {
               <li><Link to="/" className="nav-link" onClick={closeMenu}>Accueil</Link></li>
               <li><Link to="/about" className="nav-link" onClick={closeMenu}>À propos</Link></li>
               <li><Link to="/services" className="nav-link" onClick={closeMenu}>Services</Link></li>
-              <li><Link to="/procedures" className="nav-link" onClick={closeMenu}>Procédures</Link></li>
               <li><Link to="/gallery" className="nav-link" onClick={closeMenu}>Galerie</Link></li>
               <li><Link to="/contact" className="nav-link" onClick={closeMenu}>Contact</Link></li>
             </ul>
@@ -78,7 +77,6 @@ const Header = () => {
               <li><Link to="/" className="nav-link" onClick={closeMenu}>Accueil</Link></li>
               <li><Link to="/about" className="nav-link" onClick={closeMenu}>À propos</Link></li>
               <li><Link to="/services" className="nav-link" onClick={closeMenu}>Services</Link></li>
-              <li><Link to="/procedures" className="nav-link" onClick={closeMenu}>Procédures</Link></li>
               <li><Link to="/gallery" className="nav-link" onClick={closeMenu}>Galerie</Link></li>
               <li><Link to="/contact" className="nav-link" onClick={closeMenu}>Contact</Link></li>
             </ul>

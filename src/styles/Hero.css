@@ -1,5 +1,13 @@
+/* ============================================
+   HERO SECTION - STYLES ORGANISÉS
+   ============================================ */
+
 /* Import Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ============================================
+   HERO CONTAINER & LAYOUT
+   ============================================ */
 
 .hero {
   min-height: 100vh;
@@ -20,26 +28,36 @@
   z-index: 2;
 }
 
-.hero-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
+.hero-content-row {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  margin-bottom: 60px;
+  padding: 3rem 2rem;
+  flex-wrap: wrap;
+  gap: 60px;
 }
 
+/* ============================================
+   HERO TEXT SECTION
+   ============================================ */
+
 .hero-text {
+  flex: 1 1 50%;
   max-width: 600px;
+  padding-right: 2rem;
 }
 
 .hero-title {
   font-family: 'Playfair Display', serif;
   font-size: 4rem;
   font-weight: 700;
-  color: #d4af37;
+  color: #d4c4a8;
   margin-bottom: 30px;
   line-height: 1.1;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  text-shadow:
+    2px 2px 4px rgba(0, 0, 0, 0.3),
+    0 0 8px rgba(212, 196, 168, 0.6),
+    0 0 15px rgba(212, 196, 168, 0.4);
 }
 
 .hero-description {
@@ -55,7 +73,7 @@
   display: block;
   margin-top: 10px;
   font-size: 1.1rem;
-  color: #d4af37;
+  color: #d4c4a8;
   font-weight: 400;
 }
 
@@ -68,6 +86,10 @@
   font-weight: 300;
   font-style: italic;
 }
+
+/* ============================================
+   CTA BUTTONS
+   ============================================ */
 
 .cta-group {
   display: flex;
@@ -90,138 +112,133 @@
 }
 
 .cta-button.primary {
-  background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+  background: linear-gradient(135deg, #d4c4a8 0%, #f0eae2 100%);
   color: #000000;
-  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+  box-shadow: 
+    0 0 8px rgba(212, 196, 168, 0.7),
+    0 15px 35px rgba(212, 196, 168, 0.3);
+  transition: all 0.4s ease;
 }
 
 .cta-button.primary:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 45px rgba(212, 175, 55, 0.4);
-  background: linear-gradient(135deg, #f4d03f 0%, #d4af37 100%);
+  box-shadow: 
+    0 0 12px rgba(212, 196, 168, 0.9),
+    0 20px 45px rgba(212, 196, 168, 0.4);
+  background: linear-gradient(135deg, #f0eae2 0%, #d4c4a8 100%);
 }
 
 .cta-button.secondary {
   background: transparent;
-  color: #d4af37;
-  border: 2px solid #d4af37;
+  color: #d4c4a8;
+  border: 2px solid #d4c4a8;
+  box-shadow: 0 0 6px rgba(212, 196, 168, 0.4);
+  transition: all 0.4s ease;
 }
 
 .cta-button.secondary:hover {
-  background: #d4af37;
+  background: #d4c4a8;
   color: #000000;
   transform: translateY(-2px);
+  box-shadow: 0 0 10px rgba(212, 196, 168, 0.7);
 }
 
-.hero-img {
-  width: 100%;
-  height: auto;
-  border-radius: 20px;
-  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
-  object-fit: cover;
-  display: block;
-}
+/* ============================================
+   HERO VIDEO SECTION
+   ============================================ */
 
-
-.image-container {
-  position: relative;
-  width: 100%;
-  max-width: 400px;
-}
-
-.logo-showcase {
-  position: relative;
+.hero-video-container {
+  flex: 1 1 40%;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 70%, transparent 100%);
-  border-radius: 50%;
-  border: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.logo-image {
-  width: 300px;
-  height: 300px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
   position: relative;
-  z-index: 2;
+  max-width: 500px;
 }
 
-.logo-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 350px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
-  border-radius: 50%;
-  animation: pulse 3s ease-in-out infinite;
+.video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 
+    0 8px 20px rgba(212, 196, 168, 0.4),
+    0 0 40px rgba(212, 196, 168, 0.2);
+  border: 2px solid rgba(212, 196, 168, 0.3);
+  background: linear-gradient(135deg, rgba(212, 196, 168, 0.1) 0%, rgba(212, 196, 168, 0.05) 100%);
 }
 
-@keyframes pulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
-  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+.hero-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 18px;
+  filter: contrast(1.1) brightness(1.05);
+  transition: transform 0.3s ease;
 }
 
-.decorative-elements {
+.hero-video:hover {
+  transform: scale(1.02);
+}
+
+.video-overlay {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
+  background: linear-gradient(
+    45deg,
+    rgba(212, 196, 168, 0.1) 0%,
+    transparent 50%,
+    rgba(212, 196, 168, 0.1) 100%
+  );
   pointer-events: none;
+  border-radius: 18px;
 }
 
-.mandala-pattern {
+/* ============================================
+   VIDEO BADGES
+   ============================================ */
+
+.video-badges {
   position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 150px;
-  height: 150px;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="mandala" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="80" fill="none" stroke="%23d4af37" stroke-width="2" opacity="0.3"/><circle cx="100" cy="100" r="60" fill="none" stroke="%23d4af37" stroke-width="1" opacity="0.4"/><circle cx="100" cy="100" r="40" fill="none" stroke="%23d4af37" stroke-width="1" opacity="0.5"/></pattern></defs><rect width="200" height="200" fill="url(%23mandala)"/></svg>') no-repeat center;
-  background-size: contain;
-  opacity: 0.6;
-  animation: rotate 20s linear infinite;
-}
-
-@keyframes rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.luxury-badges {
-  position: absolute;
-  bottom: -30px;
-  left: -40px;
+  bottom: -25px;
+  left: -30px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  z-index: 3;
+  gap: 8px;
+  z-index: 10;
 }
 
 .badge {
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 0.8rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(212, 196, 168, 0.3);
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
 }
 
 .badge.excellence {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.9) 0%, rgba(244, 208, 63, 0.9) 100%);
+  background: linear-gradient(135deg, rgba(212, 196, 168, 0.95) 0%, rgba(240, 234, 226, 0.95) 100%);
   color: #000000;
 }
 
 .badge.premium {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-  color: #d4af37;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.08) 100%);
+  color: #d4c4a8;
 }
 
 .badge.wellness {
@@ -229,76 +246,9 @@
   color: #ffffff;
 }
 
-.floating-leaves {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-}
-
-.leaf {
-  position: absolute;
-  font-size: 24px;
-  opacity: 0.7;
-  animation: float 6s ease-in-out infinite;
-}
-
-.leaf-1 {
-  top: 20%;
-  left: 10%;
-  animation-delay: 0s;
-}
-
-.leaf-2 {
-  top: 60%;
-  right: 20%;
-  animation-delay: 2s;
-}
-
-.leaf-3 {
-  bottom: 30%;
-  left: 70%;
-  animation-delay: 4s;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-15px) rotate(5deg); }
-  66% { transform: translateY(10px) rotate(-5deg); }
-}
-
-.stats-section {
-  display: flex;
-  justify-content: center;
-  gap: 60px;
-  padding: 40px 0;
-  border-top: 1px solid rgba(212, 175, 55, 0.2);
-}
-
-.stat-item {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.stat-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #d4af37;
-  line-height: 1;
-}
-
-.stat-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.9rem;
-  color: #b0b0b0;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
+/* ============================================
+   BACKGROUND DECORATIONS
+   ============================================ */
 
 .hero-background {
   position: absolute;
@@ -306,8 +256,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .background-shapes {
@@ -316,54 +266,97 @@
   height: 100%;
 }
 
-.shape-circle.golden {
+.shape-circle {
   position: absolute;
-  top: 15%;
-  right: 10%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 50%, transparent 100%);
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
-  animation: float 8s ease-in-out infinite;
+  top: 20%;
+  right: 10%;
+  opacity: 0.1;
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-circle.golden {
+  background: radial-gradient(circle, rgba(212, 196, 168, 0.3) 0%, transparent 70%);
+}
+
+.shape-blob {
+  position: absolute;
+  width: 300px;
+  height: 250px;
+  bottom: 15%;
+  left: 5%;
+  opacity: 0.08;
+  border-radius: 50% 40% 60% 30%;
+  animation: morph 8s ease-in-out infinite;
 }
 
 .shape-blob.elegant {
-  position: absolute;
-  bottom: 10%;
-  left: 5%;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(ellipse, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
-  border-radius: 50% 40% 60% 30%;
-  animation: float 10s ease-in-out infinite reverse;
+  background: linear-gradient(135deg, rgba(212, 196, 168, 0.2) 0%, rgba(212, 196, 168, 0.1) 100%);
 }
 
 .mandala-bg {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 800px;
-  height: 800px;
-  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><radialGradient id="mandalaGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%23d4af37;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%23d4af37;stop-opacity:0"/></radialGradient></defs><circle cx="400" cy="400" r="300" fill="url(%23mandalaGrad)"/></svg>') no-repeat center;
+  top: 10%;
+  left: 15%;
+  width: 150px;
+  height: 150px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><pattern id="mandala" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="80" fill="none" stroke="%23d4c4a8" stroke-width="2" opacity="0.3"/><circle cx="100" cy="100" r="60" fill="none" stroke="%23d4c4a8" stroke-width="1" opacity="0.4"/><circle cx="100" cy="100" r="40" fill="none" stroke="%23d4c4a8" stroke-width="1" opacity="0.5"/></pattern></defs><rect width="200" height="200" fill="url(%23mandala)"/></svg>') no-repeat center;
   background-size: contain;
-  animation: rotate 30s linear infinite;
+  opacity: 0.4;
+  animation: rotate 25s linear infinite;
 }
 
-/* Responsive Design */
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes morph {
+  0%, 100% { 
+    border-radius: 50% 40% 60% 30%;
+    transform: rotate(0deg);
+  }
+  50% { 
+    border-radius: 30% 60% 40% 50%;
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
 @media (max-width: 1024px) {
-  .hero-content {
-    grid-template-columns: 1fr;
-    gap: 60px;
+  .hero-content-row {
+    flex-direction: column;
     text-align: center;
+    gap: 40px;
+  }
+  
+  .hero-text {
+    flex: 1 1 100%;
+    padding-right: 0;
+    max-width: 100%;
+  }
+  
+  .hero-video-container {
+    flex: 1 1 100%;
+    max-width: 350px;
   }
   
   .hero-title {
-    font-size: 3.5rem;
-  }
-  
-  .stats-section {
-    gap: 40px;
+    font-size: 3rem;
   }
 }
 
@@ -372,76 +365,43 @@
     padding: 0 20px;
   }
   
+  .hero-content-row {
+    padding: 2rem 1rem;
+  }
+  
   .hero-title {
-    font-size: 2.8rem;
+    font-size: 2.5rem;
   }
   
   .hero-description {
     font-size: 1.1rem;
   }
   
-  .hero-tagline {
-    font-size: 1rem;
-  }
-  
-  .cta-group {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .cta-button {
-    width: 100%;
-    max-width: 300px;
-    text-align: center;
-  }
-  
-  .image-container {
+  .video-frame {
     max-width: 300px;
   }
   
-  .logo-image {
-    width: 200px;
-    height: 200px;
-  }
-  
-  .stats-section {
-    flex-direction: column;
-    gap: 30px;
-    align-items: center;
-  }
-  
-  .stat-item {
-    flex-direction: row;
-    gap: 15px;
-    align-items: center;
-  }
-  
-  .stat-number {
-    font-size: 2rem;
+  .video-badges {
+    left: -20px;
+    bottom: -20px;
   }
 }
 
 @media (max-width: 480px) {
   .hero-title {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
   
   .hero-description {
     font-size: 1rem;
   }
   
-  .logo-image {
-    width: 150px;
-    height: 150px;
+  .cta-button {
+    padding: 14px 25px;
+    font-size: 1rem;
   }
   
-  .luxury-badges {
-    left: -20px;
-    bottom: -20px;
-  }
-  
-  .badge {
-    font-size: 0.75rem;
-    padding: 6px 12px;
+  .video-frame {
+    max-width: 250px;
   }
 }

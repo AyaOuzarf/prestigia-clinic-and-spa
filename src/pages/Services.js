@@ -3,19 +3,30 @@ import { useNavigate } from 'react-router-dom';
 import '../styles/Services.css';
 import '../styles/App.css';
 
-
 const Services = () => {
   const [modalContent, setModalContent] = useState(null);
   const [activeCategory, setActiveCategory] = useState('soins-visage');
   const navigate = useNavigate();
- 
 
+  // Fonction utilitaire pour gérer les prix longs
+  const formatPrice = (price) => {
+    // Si le prix contient un tiret, on peut le formater sur plusieurs lignes
+    if (price.includes('–')) {
+      return price.replace(' – ', '\n');
+    }
+    return price;
+  };
+
+  // Fonction pour déterminer si un prix est long
+  const isLongPrice = (price) => {
+    return price.length > 12 || price.includes('–') || price.includes('Prix sur devis');
+  };
 
   // Services réels du salon
   const servicesData = {
     'soins-visage': {
       title: 'Soins Visage',
-      
+      icon: '✨',
       services: [
         { title: 'Soin basique Gold', price: '400 DH', description: 'Soin visage classique avec produits premium' },
         { title: 'Soin Hydra vitalité', price: '400 DH', description: 'Hydratation profonde et revitalisation' },
@@ -27,7 +38,7 @@ const Services = () => {
     },
     'germaine-capuccini': {
       title: 'Soins Germaine de Capuccini',
-      
+      icon: '🌹',
       services: [
         { title: 'Royal Jelly', price: 'Prix sur devis', description: 'Soin nourrissant et revitalisant profond' },
         { title: 'Hyaluronique', price: 'Prix sur devis', description: 'Hydratation profonde avec acide hyaluronique' },
@@ -41,7 +52,7 @@ const Services = () => {
     },
     'soins-cheveux': {
       title: 'Soins Cheveux Professionnels',
-      
+      icon: '💇‍♀️',
       services: [
         { title: 'K18', price: '450 – 750 DH', description: 'Réparateur profond, soin premium très demandé' },
         { title: 'Olaplex (3 étapes)', price: '400 – 650 DH', description: 'Réputé pour renforcer et protéger les cheveux' },
@@ -54,7 +65,7 @@ const Services = () => {
     },
     'head-spa': {
       title: 'Head Spa Préstigia',
-      
+      icon: '🧘‍♀️',
       services: [
         { title: 'Forfait Complet Head Spa', price: '1000 DH', description: 'Soin cheveux + Massage corporel + Brushing' },
         { title: 'Head Spa 30 minutes', price: 'Sur devis', description: 'Version express (détente cuir chevelu + massage épaules/nuque)' },
@@ -64,7 +75,7 @@ const Services = () => {
     },
     'massages': {
       title: 'Massages Thérapeutiques',
-      
+      icon: '💆‍♀️',
       services: [
         { title: 'Massage relaxant 45min', price: '300 DH', description: 'Détente profonde et décontraction musculaire' },
         { title: 'Massage relaxant 60min', price: '350 DH', description: 'Relaxation complète corps et esprit' },
@@ -79,7 +90,7 @@ const Services = () => {
     },
     'minceur': {
       title: 'Soins Minceur & Bien-être',
-      
+      icon: '🏃‍♀️',
       services: [
         { title: 'Lipocavitation', price: '300 – 400 DH', description: 'Ultrasons ciblés pour détruire les graisses' },
         { title: 'Maderothérapie', price: '300 – 600 DH', description: 'Massage avec instruments en bois pour remodeler' },
@@ -91,7 +102,7 @@ const Services = () => {
     },
     'beaute-mains': {
       title: 'Beauté des Mains',
-      
+      icon: '💅',
       services: [
         { title: 'Manucure Spa Classique', price: '150 DH', description: 'Sans pose vernis, soin complet' },
         { title: 'Manucure sèche', price: '60 DH', description: 'Soin rapide et efficace' },
@@ -109,7 +120,7 @@ const Services = () => {
     },
     'beaute-pieds': {
       title: 'Beauté des Pieds',
-      
+      icon: '🦶',
       services: [
         { title: 'Pédicure Spa Classique', price: '200 DH', description: 'Sans pose vernis, soin complet' },
         { title: 'Pédicure de niche', price: '450 DH', description: 'Soin premium personnalisé' },
@@ -126,7 +137,7 @@ const Services = () => {
     },
     'maquillage': {
       title: 'Maquillage & Beauty',
-      
+      icon: '💄',
       services: [
         { title: 'Maquillage de jour', price: '400 DH', description: 'Maquillage naturel et élégant' },
         { title: 'Maquillage soirée', price: '500 DH', description: 'Look glamour pour événements' },
@@ -137,7 +148,7 @@ const Services = () => {
     }
   };
 
-   const categories = Object.keys(servicesData);
+  const categories = Object.keys(servicesData);
 
   const showDetails = (service) => {
     setModalContent(service);
@@ -151,6 +162,24 @@ const Services = () => {
         service: serviceTitle
       }
     });
+  };
+
+  // Fonction pour rendre le prix avec gestion des tirets
+  const renderPrice = (price) => {
+    if (price.includes('–')) {
+      const parts = price.split('–');
+      return (
+        <div className="service-price-wrapper">
+          <span className="price-part">{parts[0].trim()}</span>
+          <span className="price-part">{parts[1].trim()}</span>
+        </div>
+      );
+    }
+    return (
+      <span className={`service-price ${isLongPrice(price) ? 'long-price' : ''}`}>
+        {price}
+      </span>
+    );
   };
 
   return (
@@ -186,7 +215,7 @@ const Services = () => {
                 <div key={index} className="service-card">
                   <div className="service-header">
                     <h3 className="service-title">{service.title}</h3>
-                    <span className="service-price">{service.price}</span>
+                    {renderPrice(service.price)}
                   </div>
                   <p className="service-description">{service.description}</p>
                   <div className="service-buttons">
@@ -196,7 +225,6 @@ const Services = () => {
                     >
                       Voir détails
                     </button>
-                    
                   </div>
                 </div>
               ))}
@@ -217,7 +245,6 @@ const Services = () => {
                 <h3>{offer.title}</h3>
                 <p>{offer.desc}</p>
                 <span className="offer-price">{offer.price}</span>
-                <br />
                 <button
                   className="book-btn"
                   onClick={() => handleReserve(offer.title)}
@@ -236,19 +263,19 @@ const Services = () => {
               <h2 className="section-title">Pourquoi Notre Salon ?</h2>
               <div className="feature-item">
                 <h3>🏆 Expertise Reconnue</h3>
-                <p>Nos professionnels sont formés aux dernières techniques...</p>
+                <p>Nos professionnels sont formés aux dernières techniques et suivent régulièrement des formations pour vous offrir des soins de qualité supérieure.</p>
               </div>
               <div className="feature-item">
                 <h3>✨ Produits Premium</h3>
-                <p>Nous travaillons exclusivement avec des marques haut de gamme...</p>
+                <p>Nous travaillons exclusivement avec des marques haut de gamme comme Germaine de Capuccini, K18, Olaplex, et Nashi Argan pour garantir des résultats exceptionnels.</p>
               </div>
               <div className="feature-item">
                 <h3>🌿 Soins Halal Disponibles</h3>
-                <p>Nous proposons des vernis halal longue tenue...</p>
+                <p>Nous proposons des vernis halal longue tenue pour respecter vos convictions religieuses tout en prenant soin de votre beauté.</p>
               </div>
               <div className="feature-item">
                 <h3>💎 Équipements Modernes</h3>
-                <p>Hydrafacial, Head Spa, techniques de minceur avancées...</p>
+                <p>Hydrafacial, Head Spa, techniques de minceur avancées... Nous investissons dans les dernières technologies pour votre bien-être.</p>
               </div>
             </div>
           </div>
@@ -280,7 +307,6 @@ const Services = () => {
               >
                 Réserver maintenant
               </button>
-              
             </div>
           </div>
         </div>
