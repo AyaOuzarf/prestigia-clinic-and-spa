@@ -26,7 +26,7 @@ const Services = () => {
   const servicesData = {
     'soins-visage': {
       title: 'Soins Visage',
-      icon: '✨',
+      
       services: [
         { title: 'Soin basique Gold', price: '400 DH', description: 'Soin visage classique avec produits premium' },
         { title: 'Soin Hydra vitalité', price: '400 DH', description: 'Hydratation profonde et revitalisation' },
@@ -38,7 +38,7 @@ const Services = () => {
     },
     'germaine-capuccini': {
       title: 'Soins Germaine de Capuccini',
-      icon: '🌹',
+      
       services: [
         { title: 'Royal Jelly', price: 'Prix sur devis', description: 'Soin nourrissant et revitalisant profond' },
         { title: 'Hyaluronique', price: 'Prix sur devis', description: 'Hydratation profonde avec acide hyaluronique' },
@@ -52,7 +52,7 @@ const Services = () => {
     },
     'soins-cheveux': {
       title: 'Soins Cheveux Professionnels',
-      icon: '💇‍♀️',
+      
       services: [
         { title: 'K18', price: '450 – 750 DH', description: 'Réparateur profond, soin premium très demandé' },
         { title: 'Olaplex (3 étapes)', price: '400 – 650 DH', description: 'Réputé pour renforcer et protéger les cheveux' },
@@ -65,7 +65,7 @@ const Services = () => {
     },
     'head-spa': {
       title: 'Head Spa Préstigia',
-      icon: '🧘‍♀️',
+      
       services: [
         { title: 'Forfait Complet Head Spa', price: '1000 DH', description: 'Soin cheveux + Massage corporel + Brushing' },
         { title: 'Head Spa 30 minutes', price: 'Sur devis', description: 'Version express (détente cuir chevelu + massage épaules/nuque)' },
@@ -75,7 +75,7 @@ const Services = () => {
     },
     'massages': {
       title: 'Massages Thérapeutiques',
-      icon: '💆‍♀️',
+      
       services: [
         { title: 'Massage relaxant 45min', price: '300 DH', description: 'Détente profonde et décontraction musculaire' },
         { title: 'Massage relaxant 60min', price: '350 DH', description: 'Relaxation complète corps et esprit' },
@@ -89,55 +89,73 @@ const Services = () => {
       ]
     },
     'minceur': {
-      title: 'Soins Minceur & Bien-être',
-      icon: '🏃‍♀️',
-      services: [
-        { title: 'Lipocavitation', price: '300 – 400 DH', description: 'Ultrasons ciblés pour détruire les graisses' },
-        { title: 'Maderothérapie', price: '300 – 600 DH', description: 'Massage avec instruments en bois pour remodeler' },
-        { title: 'Pressothérapie', price: '300 – 400 DH', description: 'Drainage par bottes gonflables, anti-cellulite' },
-        { title: 'Pack Complet Minceur (1 séance)', price: '750 DH', description: 'Combinaison des 3 techniques' },
-        { title: 'Pack Complet Minceur (5 séances)', price: '900 DH', description: 'Cure complète minceur' },
-        { title: 'Forfait 5 séances (chaque technique)', price: '-10%', description: 'Réduction sur forfait' }
-      ]
-    },
+  title: 'Soins Minceur & Bien-être',
+  services: [
+    { title: 'Lipocavitation', price: '300 – 400 DH', description: 'Ultrasons ciblés pour détruire les graisses' },
+    { title: 'Maderothérapie', price: '300 – 600 DH', description: 'Massage avec instruments en bois pour remodeler' },
+    { title: 'Pressothérapie', price: '300 – 400 DH', description: 'Drainage par bottes gonflables, anti-cellulite' },
+    { title: 'Forfait 5 séances (chaque technique)', price: '-10%', description: 'Réduction sur forfait de 5 séances' },
+    { title: 'Pack Complet Minceur (1 séance)', price: '750 DH', description: 'Combinaison des 3 techniques' },
+    { title: 'Pack Complet Minceur (2 séances)', price: '800 DH', description: '2 séances combinées' },
+    { title: 'Pack Complet Minceur (3 séances)', price: '850 DH', description: '3 séances combinées' },
+    { title: 'Pack Complet Minceur (4 séances)', price: '850 DH', description: '4 séances combinées' },
+    { title: 'Pack Complet Minceur (5 séances)', price: '900 DH', description: 'Cure complète minceur' },
+    { title: 'Pack Complet Minceur (Séance finale)', price: '1300 DH', description: 'Séance de clôture intensive' }
+  ]
+},
+
     'beaute-mains': {
-      title: 'Beauté des Mains',
-      icon: '💅',
-      services: [
-        { title: 'Manucure Spa Classique', price: '150 DH', description: 'Sans pose vernis, soin complet' },
-        { title: 'Manucure sèche', price: '60 DH', description: 'Soin rapide et efficace' },
-        { title: 'Manucure de niche', price: '250 DH', description: 'Soin premium personnalisé' },
-        { title: 'Manucure Préstigia', price: '350 DH', description: 'Soin luxueux exclusif' },
-        { title: 'Pose vernis semi-permanent', price: '200 DH', description: 'Tenue longue durée' },
-        { title: 'Pose vernis semi-permanent french', price: '250 DH', description: 'French manucure semi-permanente' },
-        { title: 'Gel', price: '450 DH', description: 'Renforcement en gel' },
-        { title: 'Gel semi-permanent', price: '500 DH', description: 'Gel avec couleur longue durée' },
-        { title: 'BIAB', price: '350 DH', description: 'Builder In A Bottle' },
-        { title: 'BIAB avec capsule', price: '400 DH', description: 'Extension avec BIAB' },
-        { title: 'BIAB french avec capsule', price: '550 DH', description: 'French avec extension BIAB' },
-        { title: 'Pose Vernis Halal Long Stay (Mains)', price: '100 DH', description: 'Vernis halal longue tenue' }
-      ]
-    },
-    'beaute-pieds': {
-      title: 'Beauté des Pieds',
-      icon: '🦶',
-      services: [
-        { title: 'Pédicure Spa Classique', price: '200 DH', description: 'Sans pose vernis, soin complet' },
-        { title: 'Pédicure de niche', price: '450 DH', description: 'Soin premium personnalisé' },
-        { title: 'Pédicure médicale', price: '500 DH', description: 'Soin thérapeutique spécialisé' },
-        { title: 'Pédicure Préstigia', price: '450 DH', description: 'Soin luxueux exclusif' },
-        { title: 'Pose vernis semi-permanent', price: '200 DH', description: 'Tenue longue durée pieds' },
-        { title: 'Pose vernis classique Pieds', price: '60 DH', description: 'Vernis traditionnel' },
-        { title: 'Gel pieds', price: '450 DH', description: 'Renforcement en gel pour pieds' },
-        { title: 'BIAB avec capsule pieds', price: '450 DH', description: 'Extension BIAB pour pieds' },
-        { title: 'BIAB french avec capsule pieds', price: '500 DH', description: 'French BIAB avec extension' },
-        { title: 'Pose Vernis Halal Long Stay (Pieds)', price: '150 DH', description: 'Vernis halal longue tenue' },
-        { title: 'Bain paraffine pieds', price: '50 DH', description: 'Soin hydratant intensif' }
-      ]
-    },
+  title: 'Beauté des Mains',
+  services: [
+    { title: 'Manucure Spa Classique', price: '150 DH', description: 'Sans pose vernis, soin complet' },
+    { title: 'Manucure sèche', price: '60 DH', description: 'Soin rapide et efficace' },
+    { title: 'Manucure de niche', price: '250 DH', description: 'Soin premium personnalisé' },
+    { title: 'Manucure de niche +', price: '170 DH', description: 'Version améliorée de la manucure de niche' },
+    { title: 'Manucure Préstigia', price: '350 DH', description: 'Soin luxueux exclusif' },
+    { title: 'Pose vernis semi-permanent', price: '200 DH', description: 'Tenue longue durée' },
+    { title: 'Pose vernis semi-permanent french', price: '250 DH', description: 'French manucure semi-permanente' },
+    { title: 'Gel', price: '450 DH', description: 'Renforcement en gel' },
+    { title: 'Gel semi-permanent', price: '500 DH', description: 'Gel avec couleur longue durée' },
+    { title: 'BIAB', price: '350 DH', description: 'Builder In A Bottle' },
+    { title: 'BIAB avec capsule', price: '400 DH', description: 'Extension avec BIAB' },
+    { title: 'BIAB french avec capsule', price: '550 DH', description: 'French avec extension BIAB' },
+    { title: 'Remplissage', price: '350 DH', description: 'Remplissage pour gel ou BIAB' },
+    { title: 'Faux ongles + semi-permanent', price: '300 DH', description: 'Pose d’ongles avec vernis longue tenue' },
+    { title: 'Faux ongles + semi-permanent french', price: '350 DH', description: 'Version french avec vernis longue tenue' },
+    { title: 'Dépose vernis semi-permanent', price: '50 DH', description: 'Retrait du vernis semi-permanent' },
+    { title: 'Dépose acrylique - gel', price: '100 DH', description: 'Retrait complet gel/acrylique' },
+    { title: 'Design', price: '10 – 20 DH', description: 'Décorations artistiques des ongles' },
+    { title: 'Effet chrome', price: '120 DH', description: 'Effet métallique brillant' },
+    { title: 'Cat-eye', price: '120 DH', description: 'Effet magnétique oeil-de-chat' },
+    { title: 'Pose Vernis Halal Long Stay (Mains)', price: '100 DH', description: 'Vernis halal longue tenue' }
+  ]
+},
+'beaute-pieds': {
+  title: 'Beauté des Pieds',
+  services: [
+    { title: 'Pédicure Spa Classique', price: '200 DH', description: 'Sans pose vernis, soin complet' },
+    { title: 'Pédicure de niche', price: '450 DH', description: 'Soin premium personnalisé' },
+    { title: 'Pédicure de niche +', price: '500 DH', description: 'Version améliorée de la pédicure de niche' },
+    { title: 'Pédicure médicale', price: '500 DH', description: 'Soin thérapeutique spécialisé' },
+    { title: 'Pédicure Préstigia', price: '450 DH', description: 'Soin luxueux exclusif' },
+    { title: 'Pose vernis semi-permanent', price: '200 DH', description: 'Tenue longue durée pieds' },
+    { title: 'Pose vernis classique Pieds', price: '60 DH', description: 'Vernis traditionnel' },
+    { title: 'Gel pieds', price: '450 DH', description: 'Renforcement en gel pour pieds' },
+    { title: 'Gel semi-permanent', price: '500 DH', description: 'Gel avec couleur longue durée pour pieds' },
+    { title: 'BIAB avec capsule pieds', price: '450 DH', description: 'Extension BIAB pour pieds' },
+    { title: 'BIAB french avec capsule pieds', price: '500 DH', description: 'French avec extension BIAB' },
+    { title: 'Remplissage', price: '300 DH', description: 'Remplissage pour gel ou BIAB pieds' },
+    { title: 'Faux ongles + semi-permanent', price: '300 DH', description: 'Faux ongles avec vernis longue tenue' },
+    { title: 'Dépose des faux ongles - gel', price: '100 DH', description: 'Retrait des faux ongles en gel' },
+    { title: 'Dépose semi-permanent', price: '50 DH', description: 'Retrait du semi-permanent pieds' },
+    { title: 'Bain paraffine pieds', price: '50 DH', description: 'Soin hydratant intensif' },
+    { title: 'Pose Vernis Halal Long Stay (Pieds)', price: '150 DH', description: 'Vernis halal longue tenue' }
+  ]
+},
+
     'maquillage': {
       title: 'Maquillage & Beauty',
-      icon: '💄',
+      
       services: [
         { title: 'Maquillage de jour', price: '400 DH', description: 'Maquillage naturel et élégant' },
         { title: 'Maquillage soirée', price: '500 DH', description: 'Look glamour pour événements' },
@@ -244,11 +262,14 @@ const Services = () => {
               <div className="offer-card" key={i}>
                 <h3>{offer.title}</h3>
                 <p>{offer.desc}</p>
+                
                 <span className="offer-price">{offer.price}</span>
+                <br></br>
                 <button
                   className="book-btn"
                   onClick={() => handleReserve(offer.title)}
                 >
+                  
                   Réserver maintenant
                 </button>
               </div>

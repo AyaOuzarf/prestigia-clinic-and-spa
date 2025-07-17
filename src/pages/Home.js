@@ -1,6 +1,7 @@
 import React from 'react';
 import Hero from '../components/Hero';
 import About from '../pages/About'; // ← import de la page About
+import Gallery from './Gallery';
 
 const Home = () => {
   return (
@@ -9,6 +10,7 @@ const Home = () => {
 
       {/* Section À propos juste après le Hero */}
       <About />
+      <Gallery/>
 
       {/* Ici vous pouvez ajouter d'autres sections comme :
           - Section services
