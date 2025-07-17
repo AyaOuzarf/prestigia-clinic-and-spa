@@ -15,6 +15,8 @@ const Contact = () => {
     services: serviceFromState
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
     if (serviceFromState) {
       setFormData((prev) => ({
@@ -41,8 +43,36 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const sendEmail = async (emailData) => {
+    try {
+      // Utilisation de FormSubmit - service gratuit pour envoyer des emails
+      const response = await fetch('https://formsubmit.co/ayaouzarf1@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: emailData.name,
+          email: emailData.email,
+          phone: emailData.phone,
+          message: emailData.message,
+          services: emailData.services || 'Aucun service spécifié',
+          subject: `Nouveau message de contact - ${emailData.name}`,
+          _captcha: 'false', // Désactiver le captcha
+          _template: 'table' // Template en tableau
+        })
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('Erreur lors de l\'envoi:', error);
+      return false;
+    }
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
     
     // Validation côté client
     const requiredFields = ['name', 'email', 'phone', 'message'];
@@ -50,6 +80,7 @@ const Contact = () => {
     
     if (emptyFields.length > 0) {
       alert(`Champs manquants: ${emptyFields.join(', ')}`);
+      setIsSubmitting(false);
       return;
     }
 
@@ -57,12 +88,51 @@ const Contact = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
       alert('Veuillez entrer une adresse email valide.');
+      setIsSubmitting(false);
       return;
     }
 
-    // Simulation d'envoi réussi
-    alert('Votre message a été enregistré avec succès. Nous vous contacterons bientôt!');
-    resetForm();
+    try {
+      // Tentative d'envoi par email
+      const emailSent = await sendEmail(formData);
+      
+      if (emailSent) {
+        console.log('Votre message a été envoyé avec succès ! Nous vous contacterons bientôt.');
+        resetForm();
+      } else {
+        // Fallback: ouvrir le client email par défaut
+        const subject = encodeURIComponent(`Nouveau message de contact - ${formData.name}`);
+        const body = encodeURIComponent(
+          `Nom: ${formData.name}\n` +
+          `Email: ${formData.email}\n` +
+          `Téléphone: ${formData.phone}\n` +
+          `Service: ${formData.services || 'Non spécifié'}\n\n` +
+          `Message:\n${formData.message}`
+        );
+        
+        window.location.href = `mailto:ayaouzarf1@gmail.com?subject=${subject}&body=${body}`;
+        alert('Votre client email va s\'ouvrir pour envoyer le message.');
+        resetForm();
+      }
+    } catch (error) {
+      console.error('Erreur lors de l\'envoi:', error);
+      
+      // Fallback: ouvrir le client email par défaut
+      const subject = encodeURIComponent(`Nouveau message de contact - ${formData.name}`);
+      const body = encodeURIComponent(
+        `Nom: ${formData.name}\n` +
+        `Email: ${formData.email}\n` +
+        `Téléphone: ${formData.phone}\n` +
+        `Service: ${formData.services || 'Non spécifié'}\n\n` +
+        `Message:\n${formData.message}`
+      );
+      
+      window.location.href = `mailto:ayaouzarf1@gmail.com?subject=${subject}&body=${body}`;
+      alert('Votre client email va s\'ouvrir pour envoyer le message.');
+      resetForm();
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -93,6 +163,7 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
+                  disabled={isSubmitting}
                 />
               </div>
 
@@ -104,6 +175,7 @@ const Contact = () => {
                   value={formData.email}
                   onChange={handleChange}
                   required
+                  disabled={isSubmitting}
                 />
               </div>
 
@@ -115,6 +187,7 @@ const Contact = () => {
                   value={formData.phone}
                   onChange={handleChange}
                   required
+                  disabled={isSubmitting}
                 />
               </div>
 
@@ -126,6 +199,7 @@ const Contact = () => {
                   onChange={handleChange}
                   rows="5"
                   required
+                  disabled={isSubmitting}
                 ></textarea>
               </div>
 
@@ -136,17 +210,18 @@ const Contact = () => {
                   placeholder="Service choisi (facultatif)"
                   value={formData.services}
                   onChange={handleChange}
+                  disabled={isSubmitting}
                 />
               </div>
 
-              <button type="submit" className="submit-btn">
-                Envoyer
+              <button type="submit" className="submit-btn" disabled={isSubmitting}>
+                {isSubmitting ? 'Envoi en cours...' : 'Envoyer'}
               </button>
             </form>
+
+            
           </div>
         </div>
-
-        
       </div>
     </div>
   );

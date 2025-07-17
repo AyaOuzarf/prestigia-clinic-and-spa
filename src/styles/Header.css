@@ -137,6 +137,15 @@
   border: 1px solid rgba(212,196,168,0.2);
   transition: all 0.3s ease;
   overflow: hidden;
+   background: linear-gradient(135deg, #d4c4a8, #b8a082); /* Au lieu du gradient sombre */
+    border: 2px solid rgba(212,196,168,0.3);
+    overflow: visible; 
+}
+.logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
 }
 .logo-image {
   width: 100%;
@@ -144,8 +153,6 @@
   object-fit: cover;
   display: block;
   z-index: 2;
-  transform: scale(1.7);
-  transition: transform 0.3s ease;
   transform-origin: center center;
   pointer-events: none;
 }

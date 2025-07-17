@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../styles/Header.css';
-import logoImage from '../assets/images/logo.png';
+import logoImage from '../assets/images/logo0.png';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,7 +37,7 @@ const Header = () => {
               <div className="logo-container">
                 <div className="logo-showcase">
                   <div className="logo-glow"></div>
-                  <img src={logoImage} alt="Prestigia Clinic & Spa" className="logo-image" />
+                  <img src={logoImage} alt="Prestigia Clinic & Spa" className="logo-image logo-text" />
                 </div>
                 <div className="logo-info">
                   <h1 className="logo-title">Prestigia</h1>
