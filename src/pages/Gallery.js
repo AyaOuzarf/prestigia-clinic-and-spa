@@ -11,7 +11,7 @@ import img7 from '../assets/images/7.jpeg';
 import img8a from '../assets/images/8a.jpeg';
 import img9a from '../assets/images/9a.jpeg';
 import img10a from '../assets/images/10a.jpeg';
-import img11a from '../assets/images/11a.jpeg';
+import img11a from '../assets/images/in.JPG';
 import img15 from '../assets/images/15.jpeg';
 import img13a from '../assets/images/13a.jpeg';
 import img14a from '../assets/images/14a.jpeg';
