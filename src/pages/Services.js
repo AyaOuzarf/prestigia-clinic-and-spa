@@ -8,16 +8,8 @@ const Services = () => {
   const [activeCategory, setActiveCategory] = useState('soins-visage');
   const navigate = useNavigate();
 
-  // Fonction utilitaire pour gérer les prix longs
-  const formatPrice = (price) => {
-    // Si le prix contient un tiret, on peut le formater sur plusieurs lignes
-    if (price.includes('–')) {
-      return price.replace(' – ', '\n');
-    }
-    return price;
-  };
-
-  // Fonction pour déterminer si un prix est long
+  
+  // Fonction utilitaire pour formater les prix longs (avec tirets)
   const isLongPrice = (price) => {
     return price.length > 12 || price.includes('–') || price.includes('Prix sur devis');
   };
@@ -217,7 +209,7 @@ const Services = () => {
               className={`category-btn ${activeCategory === category ? 'active' : ''}`}
               onClick={() => setActiveCategory(category)}
             >
-              {servicesData[category].icon} {servicesData[category].title}
+               {servicesData[category].title}
             </button>
           ))}
         </div>
