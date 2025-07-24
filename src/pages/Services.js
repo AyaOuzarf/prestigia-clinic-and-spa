@@ -302,36 +302,64 @@ const Services = () => {
           </div>
         </div>
 
-        {/* Forfaits Spéciaux */}
-        <div className="special-offers">
-          <h2>🎁 Forfaits Spéciaux</h2>
-          <div className="offers-grid">
-            {[
-              { title: 'Forfait Minceur 5 séances', desc: 'Au choix parmi nos 3 techniques avec -10% de réduction', price: 'Économisez jusqu\'à 10%' },
-              { title: 'Réductions Épilation Laser', desc: '2 zones: -6% | 3 zones: -11% | 4 zones: -16% | 5 zones: -22% | 6 zones: -26%', price: 'Jusqu\'à -26%' }
-            ].map((offer, i) => (
-              <div className="offer-card" key={i}>
-                <h3>{offer.title}</h3>
-                <p>{offer.desc}</p>
-                
-                <span className="offer-price">{offer.price}</span>
-                <br></br>
-                <div className="modal-actions">
-              <button
-                className="book-btn"
-                onClick={() => handleReserve(modalContent.title)}
-              >
-                Réserver maintenant
-              </button>
+       {/* Forfaits Spéciaux */}
+<div className="special-offers">
+  <h2>🎁 Forfaits Spéciaux</h2>
+  <div className="offers-grid">
+    {[
+      {
+        title: 'Forfait Minceur 5 séances',
+        desc: [
+          'Au choix parmi nos 3 techniques avec',
+          '-10% de réduction'
+        ],
+        price: 'Économisez jusqu\'à 10%'
+      },
+      {
+        title: 'Réductions Épilation Laser',
+        desc: [
+          '2 zones: -6% | 3 zones: -11%',
+          '4 zones: -16% | 5 zones: -22% | 6 zones: -26%'
+        ],
+        price: 'Jusqu\'à -26%'
+      }
+    ].map((offer, i) => (
+      <div className="offer-card" key={i}>
+        <h3>{offer.title}</h3>
+
+        <p>
+          {offer.desc.map((line, index) => (
+            <span key={index}>
+              {line}
+              <br />
+            </span>
+          ))}
+        </p>
+
+        <span className="offer-price">{offer.price}</span>
+        <br />
+
+        <div className="modal-actions">
+          <button
+            className="book-btn"
+            onClick={() => handleReserve(offer.title)} // Utilise offer.title ici
+          >
+            Réserver maintenant
+          </button>
             </div>
-              </div>
-            ))}
           </div>
-          <div className="laser-promotion">
-            <br></br>
-            <p><strong>🎯 Promotion Épilation Laser:</strong> À l'achat de 3 séances bénéficiez de 2 séances gratuites!</p>
-          </div>
-        </div>
+        ))}
+      </div>
+
+  <div className="laser-promotion">
+    <br />
+    <p>
+      <strong>🎯 Promotion Épilation Laser:</strong> À l'achat de 3 séances
+      bénéficiez de 2 séances gratuites!
+    </p>
+  </div>
+</div>
+
         {/* Pourquoi nous choisir */}
         <div className="why-choose-us-section">
           <div className="why-choose-content">
