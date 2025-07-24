@@ -4,7 +4,6 @@ import '../styles/Services.css';
 import '../styles/App.css';
 
 const Services = () => {
-  const [modalContent, setModalContent] = useState(null);
   const [activeCategory, setActiveCategory] = useState('soins-visage');
   const navigate = useNavigate();
 
@@ -48,10 +47,10 @@ const Services = () => {
     'cheveux-beaute': {
       title: 'Cheveux en Beauté',
       services: [
-        { title: 'Brushing', price: '50 – 120 DH', description: 'Mise en forme professionnelle' },
+        { title: 'Brushing', price: '50 - 120 DH', description: 'Mise en forme professionnelle' },
         { title: 'Babyliss', price: 'À partir de 150 DH', description: 'Coiffage avec outils professionnels' },
         { title: 'Wavy', price: 'À partir de 250 DH', description: 'Ondulations naturelles' },
-        { title: 'Frange/Pointes', price: '40/60 DH', description: 'Retouche précise' },
+        { title: 'Frange/Pointes', price: '40 - 60 DH', description: 'Retouche précise' },
         { title: 'Coupe', price: '100 DH', description: 'Coupe personnalisée' },
         { title: 'Coupe+Brushing', price: '200 DH', description: 'Coupe complète avec brushing' },
         { title: 'Shampoing classique', price: '30 DH', description: 'Lavage basique' },
@@ -67,14 +66,14 @@ const Services = () => {
     'soins-cheveux': {
       title: 'Soins Cheveux Professionnels',
       services: [
-        { title: 'K18', price: '450 – 750 DH', description: 'Réparateur profond, soin premium très demandé' },
-        { title: 'Olaplex (3 étapes)', price: '400 – 650 DH', description: 'Réputé pour renforcer et protéger les cheveux' },
-        { title: 'Nashi Argan', price: '350 – 550 DH', description: 'Soin nourrissant et fortifiant' },
-        { title: 'Aminoplex', price: '300 – 600 DH', description: 'Soin à base d\'acides aminés pour cheveux fragiles' },
-        { title: 'Filler Therapy Nashi', price: '400 – 600 DH', description: 'Soin combleur pour cheveux secs et cassants' },
-        { title: 'Soin Wella Ultimate Repair', price: '650 – 800 DH', description: 'Soin réparateur intense' },
-        { title: 'Soin Cheveux à l\'Or 18K', price: '400 – 650 DH', description: 'Soin luxueux avec or 18 carats' },
-        { title: 'Soin Fino', price: '800 – 1000 DH', description: 'Soin haut de gamme japonais' }
+        { title: 'K18', price: '450 - 750 DH', description: 'Réparateur profond, soin premium très demandé' },
+        { title: 'Olaplex (3 étapes)', price: '400 - 650 DH', description: 'Réputé pour renforcer et protéger les cheveux' },
+        { title: 'Nashi Argan', price: '350 - 550 DH', description: 'Soin nourrissant et fortifiant' },
+        { title: 'Aminoplex', price: '300 - 600 DH', description: 'Soin à base d\'acides aminés pour cheveux fragiles' },
+        { title: 'Filler Therapy Nashi', price: '400 - 600 DH', description: 'Soin combleur pour cheveux secs et cassants' },
+        { title: 'Soin Wella Ultimate Repair', price: '650 - 800 DH', description: 'Soin réparateur intense' },
+        { title: 'Soin Cheveux à l\'Or 18K', price: '400 - 650 DH', description: 'Soin luxueux avec or 18 carats' },
+        { title: 'Soin Fino', price: '800 - 1000 DH', description: 'Soin haut de gamme japonais' }
       ]
     },
     'head-spa': {
@@ -104,9 +103,9 @@ const Services = () => {
     'minceur': {
       title: 'Soins Minceur & Bien-être',
       services: [
-        { title: 'Lipocavitation', price: '300 – 400 DH', description: 'Ultrasons ciblés pour détruire les graisses' },
-        { title: 'Maderothérapie', price: '300 – 600 DH', description: 'Massage avec instruments en bois pour remodeler' },
-        { title: 'Pressothérapie', price: '300 – 400 DH', description: 'Drainage par bottes gonflables, anti-cellulite' },
+        { title: 'Lipocavitation', price: '300 - 400 DH', description: 'Ultrasons ciblés pour détruire les graisses' },
+        { title: 'Maderothérapie', price: '300 - 600 DH', description: 'Massage avec instruments en bois pour remodeler' },
+        { title: 'Pressothérapie', price: '300 - 400 DH', description: 'Drainage par bottes gonflables, anti-cellulite' },
         { title: 'Forfait 5 séances Lipocavitation', price: '-10%', description: 'Réduction sur forfait de 5 séances' },
         { title: 'Forfait 5 séances Maderothérapie', price: '-10%', description: 'Réduction sur forfait de 5 séances' },
         { title: 'Forfait 5 séances Pressothérapie', price: '-10%', description: 'Réduction sur forfait de 5 séances' },
@@ -181,7 +180,7 @@ const Services = () => {
         { title: 'Faux ongles +semi-permanent french', price: '350 DH', description: 'Version french avec vernis longue tenue' },
         { title: 'Dépose vernis semi-permanent', price: '50 DH', description: 'Retrait du vernis semi-permanent' },
         { title: 'Dépose acrylique - gel', price: '100 DH', description: 'Retrait complet gel/acrylique' },
-        { title: 'Design', price: '10-20 DH', description: 'Décorations artistiques des ongles' },
+        { title: 'Design', price: '10 - 20 DH', description: 'Décorations artistiques des ongles' },
         { title: 'Effet chrome', price: '120 DH', description: 'Effet métallique brillant' },
         { title: 'Cat-eye', price: '120 DH', description: 'Effet magnétique oeil-de-chat' }
       ]
@@ -218,13 +217,7 @@ const Services = () => {
     }
   };
 
-  const categories = Object.keys(servicesData);
-
-  const showDetails = (service) => {
-    setModalContent(service);
-  };
-
-  const closeModal = () => setModalContent(null);
+   const categories = Object.keys(servicesData);
 
   const handleReserve = (serviceTitle) => {
     navigate('/contact', {
@@ -288,12 +281,12 @@ const Services = () => {
                     {renderPrice(service.price)}
                   </div>
                   <p className="service-description">{service.description}</p>
-                  <div className="service-buttons">
+                 <div className="modal-actions">
                     <button
-                      className="detail-btn"
-                      onClick={() => showDetails(service)}
+                      className="book-btn"
+                      onClick={() => handleReserve(service.title)}
                     >
-                      Voir détails
+                      Réserver maintenant
                     </button>
                   </div>
                 </div>
@@ -385,36 +378,6 @@ const Services = () => {
           </div>
         </div>
       </div>
-
-      {/* Modal détails */}
-      {modalContent && (
-        <div className="modal-overlay" onClick={closeModal}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <span className="close-btn" onClick={closeModal}>&times;</span>
-            <h2>{modalContent.title}</h2>
-            <div className="modal-price">{modalContent.price}</div>
-            <p className="modal-description">{modalContent.description}</p>
-            <div className="modal-info">
-              <h3>Informations complémentaires :</h3>
-              <ul>
-                <li>Produits professionnels haut de gamme</li>
-                <li>Personnalisation selon votre type de peau/cheveux</li>
-                <li>Conseils d'entretien inclus</li>
-                <li>Environnement relaxant et hygiénique</li>
-                <li>Équipe formée et expérimentée</li>
-              </ul>
-            </div>
-            <div className="modal-actions">
-              <button
-                className="book-btn"
-                onClick={() => handleReserve(modalContent.title)}
-              >
-                Réserver maintenant
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
