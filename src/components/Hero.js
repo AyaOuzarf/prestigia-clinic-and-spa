@@ -15,7 +15,7 @@ const Hero = () => {
             <h1 className="hero-title">Prestigia Clinic & Spa</h1>
             <p className="hero-description">
               Élégance, soins & bien-être réunis 🌿<br />
-              <span className="location">📍 Nador</span>
+              <span className="location">📍Rue de Grenoble, Nador</span>
               <span className="appointment">📞 Sur rendez-vous</span>
             </p>
             <p className="hero-tagline">

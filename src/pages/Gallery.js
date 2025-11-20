@@ -1,6 +1,9 @@
+// Import des modules nécessaires
 import React, { useState } from 'react';
-import '../styles/Gallery.css';
-import '../styles/App.css';
+import '../styles/Gallery.css'; // Styles spécifiques à la galerie
+import '../styles/App.css';     // Styles globaux de l'application
+
+// Importation des images utilisées dans la galerie
 import img14 from '../assets/images/14.jpeg';
 import img2a from '../assets/images/2a.jpeg';
 import img3b from '../assets/images/3b.jpeg';
@@ -18,8 +21,10 @@ import img14a from '../assets/images/14a.jpeg';
 import img15a from '../assets/images/15a.jpeg';
 
 const Gallery = () => {
+  // État local pour stocker la catégorie sélectionnée (par défaut : 'all')
   const [selectedCategory, setSelectedCategory] = useState('all');
-  
+
+  // Tableau contenant toutes les images à afficher avec leurs métadonnées
   const images = [
     { id: 1, src: img14, category: "facial", title: "Hydrafacial Signature" },
     { id: 2, src: img2a, category: "minceur", title: "Lipocavitation" },
@@ -38,9 +43,10 @@ const Gallery = () => {
     { id: 15, src: img15a, category: "cheveux", title: "Soin Olaplex" }
   ];
 
+  // Liste des catégories pour les boutons de filtre
   const categories = [
     { id: 'all', name: 'Tout' },
-    { id: 'facial', name: 'Soins Visage' ,},
+    { id: 'facial', name: 'Soins Visage' },
     { id: 'cheveux', name: 'Soins Cheveux' },
     { id: 'ongles', name: 'Beauté des Ongles' },
     { id: 'minceur', name: 'Soins Minceur' },
@@ -48,6 +54,7 @@ const Gallery = () => {
     { id: 'spa', name: 'Spa & Détente' }
   ];
 
+  // Filtrage des images selon la catégorie sélectionnée
   const filteredImages = selectedCategory === 'all' 
     ? images 
     : images.filter(img => img.category === selectedCategory);
@@ -55,11 +62,13 @@ const Gallery = () => {
   return (
     <div className="gallery-page">
       <div className="container">
+        {/* En-tête de la page galerie */}
         <div className="page-header">
           <h1>Notre Galerie</h1>
           <p>Découvrez nos soins de beauté premium et notre ambiance raffinée</p>
         </div>
-        
+
+        {/* Filtres de catégories */}
         <div className="gallery-filters">
           {categories.map(category => (
             <button
@@ -71,11 +80,13 @@ const Gallery = () => {
             </button>
           ))}
         </div>
-        
+
+        {/* Grille d’images filtrées */}
         <div className="gallery-grid">
           {filteredImages.map(image => (
             <div key={image.id} className="gallery-item">
               <img src={image.src} alt={image.title} />
+              {/* Superposition au survol avec le titre du soin */}
               <div className="gallery-overlay">
                 <h3>{image.title}</h3>
               </div>
